@@ -10,6 +10,11 @@ Apache-2.0, open source, runs in your own infrastructure, no account and no
 vendor in the trust path. This repository is only the **read side**: the
 consumer tooling and the sample data to try it on.
 
+> **Want this on a cluster instead of a laptop?**
+> [Deploy tamper-evident audit trails for AI agent decisions](https://github.com/rh-ai-quickstart/agent-audit-trail)
+> is the OpenShift quickstart: the same ledger and the same four tools, plus the
+> security review notes you need before calling the output evidence.
+
 ```text
 agent / gateway / CI / database audit
               │  writes an entry
