@@ -1,0 +1,2923 @@
+{
+  "bundle_version": 1,
+  "exported_at_ms": 1796836304527,
+  "source": {
+    "endpoint": "http://127.0.0.1:18099",
+    "authenticated": false,
+    "filters": {}
+  },
+  "server_total_count": 27,
+  "entry_count": 27,
+  "complete": true,
+  "chains": {
+    "cpex.decision": {
+      "entries": 27,
+      "first_position": 1,
+      "last_position": 27,
+      "tip_hash": "689cff472dfb6ac852044bc8c576d895d574cabe0965c1ffbc80d7393f73b921",
+      "tip_entry_id": "59b8bbd9-effd-4ce6-beb1-f641bfc0329a",
+      "tip_written_ts": 1796836119459,
+      "contiguous": true
+    }
+  },
+  "entries": [
+    {
+      "entry_id": "818da678-4b5e-4cbc-8539-b057136b247b",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 0,
+        "activity_name": "Unknown",
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000000"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000000",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:34.627Z",
+        "type_uid": 600300,
+        "unmapped": {
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-user"
+              },
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-client"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "0541bc5c96f247a7",
+            "trace_id": "bd074fa554e74ef38f8000e729e7329b"
+          },
+          "aid.stream": {
+            "emission_seq": 0,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 0
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "22902b51b6f0914d27b04daffef1bbb8c4763613f3b61ed63e6b58b67665cf02",
+      "previous_hash": "953874fb73b9e81a078e26d311cbda1fe04f72150c0075d70be75d376feca0d7",
+      "chain_position": 1,
+      "written_ts": 1796836115212,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000000",
+      "input_hash": "96b1b311eb51b7f676703234772ac267aac09f8ea687051fea05bf7fb715a252",
+      "writer_signature": "3046022100f932560291e0e823eecc9cf45f8aab92def7dcaf5955b1fabf53c560e33cbb6c022100e24f9844a7afc8c4dd46408d1b2c100d2ce1183d03d63f2e0899fa6856e50c48",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":0,\"activity_name\":\"Unknown\",\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000000\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000000\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:34.627Z\",\"type_uid\":600300,\"unmapped\":{\"aid.decision\":{\"steps\":[{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-user\"},{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-client\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"0541bc5c96f247a7\",\"trace_id\":\"bd074fa554e74ef38f8000e729e7329b\"},\"aid.stream\":{\"emission_seq\":0,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":0}}}"
+    },
+    {
+      "entry_id": "97059238-8e6a-44b3-aa56-b119d1e72b6b",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 0,
+        "activity_name": "Unknown",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s01-53898",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "96b1b311eb51b7f676703234772ac267aac09f8ea687051fea05bf7fb715a252"
+              },
+              "type_uid": 600300,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000000"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000001"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000001",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:34.676Z",
+        "type_uid": 600300,
+        "unmapped": {
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "workday-oauth"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "79c9bb44b74d497f",
+            "trace_id": "bcd2fecf8df5489ca835339ebb311411"
+          },
+          "aid.stream": {
+            "emission_seq": 3,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 1
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "4e302afedc4447fcb62237464b9e215f01381e7280ffc1e18f708be0a0c09e25",
+      "previous_hash": "22902b51b6f0914d27b04daffef1bbb8c4763613f3b61ed63e6b58b67665cf02",
+      "chain_position": 2,
+      "written_ts": 1796836115227,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000001",
+      "input_hash": "d596028bb91b08ba44b328c4087b41cc0f74fa39a8f05944112afbf92fa06b1d",
+      "writer_signature": "3045022100968efcfcf8be642bef7ec5faa9d09f23af4cfa2864b78dd745006cb0e48acd4b02202d5aba094d4d6dd4b155a2e4aa58dc97eecd24bce6311fa1299633eafc3235e8",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":0,\"activity_name\":\"Unknown\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s01-53898\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"96b1b311eb51b7f676703234772ac267aac09f8ea687051fea05bf7fb715a252\"},\"type_uid\":600300,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000000\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000001\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000001\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:34.676Z\",\"type_uid\":600300,\"unmapped\":{\"aid.decision\":{\"steps\":[{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"workday-oauth\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"79c9bb44b74d497f\",\"trace_id\":\"bcd2fecf8df5489ca835339ebb311411\"},\"aid.stream\":{\"emission_seq\":3,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":1}}}"
+    },
+    {
+      "entry_id": "90dbc5cf-deb6-45f0-a2d3-3a831e523aed",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 99,
+        "activity_name": "Invoke Tool",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s01-53898",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "api": {
+          "request": {
+            "uid": "1"
+          }
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "d596028bb91b08ba44b328c4087b41cc0f74fa39a8f05944112afbf92fa06b1d"
+              },
+              "type_uid": 600300,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000001"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000002"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000002",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:34.680Z",
+        "tool": {
+          "name": "get_compensation",
+          "namespace": null,
+          "uid": "1"
+        },
+        "type_uid": 600399,
+        "unmapped": {
+          "aid.content": {
+            "input_hash": "sha256:334156fd6eabf6b35cf01dcb0febe38ad9405a1289bac66f3360c1206efbcb46",
+            "output_hash": "sha256:334156fd6eabf6b35cf01dcb0febe38ad9405a1289bac66f3360c1206efbcb46"
+          },
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_extensions",
+                "phase": "sequential",
+                "plugin": "apl::tool::get_compensation::pre"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "d0f0d9f8034348b5",
+            "trace_id": "5068615993924c5eb1795b72782511bf"
+          },
+          "aid.stream": {
+            "emission_seq": 4,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 2
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "08e6cebb6dcc7534f2b8f67fa3e60fc049a1e31696ee865954d35ad37e8a652e",
+      "previous_hash": "4e302afedc4447fcb62237464b9e215f01381e7280ffc1e18f708be0a0c09e25",
+      "chain_position": 3,
+      "written_ts": 1796836115231,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000002",
+      "input_hash": "e4f78490d060192a67bd842553ed3a6f16edddc2b4adc3934a03cd2933443773",
+      "writer_signature": "3045022031275c957c0e9f494b74c648708d3611d97448adad5e3ec703893e405a52266b02210092d4b97f6d1f731068b08fe43a212d1b227ec35013cb4e4022c1c7e2eccf5edb",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":99,\"activity_name\":\"Invoke Tool\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s01-53898\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"api\":{\"request\":{\"uid\":\"1\"}},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"d596028bb91b08ba44b328c4087b41cc0f74fa39a8f05944112afbf92fa06b1d\"},\"type_uid\":600300,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000001\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000002\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000002\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:34.680Z\",\"tool\":{\"name\":\"get_compensation\",\"namespace\":null,\"uid\":\"1\"},\"type_uid\":600399,\"unmapped\":{\"aid.content\":{\"input_hash\":\"sha256:334156fd6eabf6b35cf01dcb0febe38ad9405a1289bac66f3360c1206efbcb46\",\"output_hash\":\"sha256:334156fd6eabf6b35cf01dcb0febe38ad9405a1289bac66f3360c1206efbcb46\"},\"aid.decision\":{\"steps\":[{\"action\":\"modified_extensions\",\"phase\":\"sequential\",\"plugin\":\"apl::tool::get_compensation::pre\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"d0f0d9f8034348b5\",\"trace_id\":\"5068615993924c5eb1795b72782511bf\"},\"aid.stream\":{\"emission_seq\":4,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":2}}}"
+    },
+    {
+      "entry_id": "b3cdb090-a873-448f-b174-dd12f34439b0",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 99,
+        "activity_name": "Invoke Tool",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s01-53898",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "e4f78490d060192a67bd842553ed3a6f16edddc2b4adc3934a03cd2933443773"
+              },
+              "type_uid": 600399,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000002"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000003"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000003",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "status_id": 1,
+        "time": "2026-12-09T17:08:34.693Z",
+        "type_uid": 600399,
+        "unmapped": {
+          "aid.content": {
+            "input_hash": "sha256:ae30f842a2b26b54c7355bcae9fcfd23d8306205ad540edbd28ad068840263aa",
+            "output_hash": "sha256:ae30f842a2b26b54c7355bcae9fcfd23d8306205ad540edbd28ad068840263aa"
+          },
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_extensions",
+                "phase": "sequential",
+                "plugin": "apl::tool::get_compensation::post"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "9d196e757d8841e1",
+            "trace_id": "f1e1f825fd5647a28ff0238d91a397a4"
+          },
+          "aid.stream": {
+            "emission_seq": 5,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 3
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "6e4e4e285ad288baf7b6bccb2ab7b979ae8489af9a726f3cb28518e28c828893",
+      "previous_hash": "08e6cebb6dcc7534f2b8f67fa3e60fc049a1e31696ee865954d35ad37e8a652e",
+      "chain_position": 4,
+      "written_ts": 1796836115234,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000003",
+      "input_hash": "dc327fc8217429e9d789b3bc87c3365af2267d07747d2e8e36de89759213970c",
+      "writer_signature": "3045022100f6f385070188b124c2823ce92ab93f7d5aac2a2e96f6fea0d0509b0f9b7cebe10220361b5d591f65d597e809a11e2524062b5467decc91cba0a455bc2727662bc9e6",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":99,\"activity_name\":\"Invoke Tool\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s01-53898\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"e4f78490d060192a67bd842553ed3a6f16edddc2b4adc3934a03cd2933443773\"},\"type_uid\":600399,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000002\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000003\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000003\",\"version\":\"1.9.0\"},\"severity_id\":1,\"status_id\":1,\"time\":\"2026-12-09T17:08:34.693Z\",\"type_uid\":600399,\"unmapped\":{\"aid.content\":{\"input_hash\":\"sha256:ae30f842a2b26b54c7355bcae9fcfd23d8306205ad540edbd28ad068840263aa\",\"output_hash\":\"sha256:ae30f842a2b26b54c7355bcae9fcfd23d8306205ad540edbd28ad068840263aa\"},\"aid.decision\":{\"steps\":[{\"action\":\"modified_extensions\",\"phase\":\"sequential\",\"plugin\":\"apl::tool::get_compensation::post\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"9d196e757d8841e1\",\"trace_id\":\"f1e1f825fd5647a28ff0238d91a397a4\"},\"aid.stream\":{\"emission_seq\":5,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":3}}}"
+    },
+    {
+      "entry_id": "9f8351a3-7baf-438f-b900-5041697084e6",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 0,
+        "activity_name": "Unknown",
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "dc327fc8217429e9d789b3bc87c3365af2267d07747d2e8e36de89759213970c"
+              },
+              "type_uid": 600399,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000003"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000004"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000004",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:35.502Z",
+        "type_uid": 600300,
+        "unmapped": {
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-user"
+              },
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-client"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "c583449ae8cb449a",
+            "trace_id": "71d89279f53b46dca630b7bc112ab979"
+          },
+          "aid.stream": {
+            "emission_seq": 6,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 4
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "3a35f7b0e9cd60815c5c1b0e71e6d2d30fd85c87f45302b200146a0c25fc8591",
+      "previous_hash": "6e4e4e285ad288baf7b6bccb2ab7b979ae8489af9a726f3cb28518e28c828893",
+      "chain_position": 5,
+      "written_ts": 1796836115948,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000004",
+      "input_hash": "978391ad0a5039f2e9c72b236888d83601e6e00226d4e6e40ea6b7deb3c6311e",
+      "writer_signature": "3044022038261068854aa0d9765a0293793162f3fa652bdb1db436b14af27128cdec6cd902202af8c574583634065b060c1bbca8985028b74c117b07ec76b745055ed72314d8",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":0,\"activity_name\":\"Unknown\",\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"dc327fc8217429e9d789b3bc87c3365af2267d07747d2e8e36de89759213970c\"},\"type_uid\":600399,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000003\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000004\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000004\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:35.502Z\",\"type_uid\":600300,\"unmapped\":{\"aid.decision\":{\"steps\":[{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-user\"},{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-client\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"c583449ae8cb449a\",\"trace_id\":\"71d89279f53b46dca630b7bc112ab979\"},\"aid.stream\":{\"emission_seq\":6,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":4}}}"
+    },
+    {
+      "entry_id": "6a5554de-d544-472f-a0d7-1775d370b252",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Denied",
+        "action_id": 2,
+        "activity_id": 99,
+        "activity_name": "Invoke Tool",
+        "actor": {
+          "roles": [
+            "engineer"
+          ],
+          "user": {
+            "groups": [
+              "engineering"
+            ],
+            "uid": "91b92959-6bdb-4a33-b94f-86255b332be3"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s02-53958",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "api": {
+          "request": {
+            "uid": "1"
+          }
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "978391ad0a5039f2e9c72b236888d83601e6e00226d4e6e40ea6b7deb3c6311e"
+              },
+              "type_uid": 600300,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000004"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000005"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Blocked",
+        "disposition_id": 2,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000005",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "status_code": "routes.tool:get_compensation.pre_invocation[0]",
+        "status_detail": "access denied",
+        "status_id": 2,
+        "time": "2026-12-09T17:08:35.504Z",
+        "tool": {
+          "name": "get_compensation",
+          "namespace": null,
+          "uid": "1"
+        },
+        "type_uid": 600399,
+        "unmapped": {
+          "aid.content": {
+            "input_hash": "sha256:334156fd6eabf6b35cf01dcb0febe38ad9405a1289bac66f3360c1206efbcb46",
+            "output_hash": "sha256:334156fd6eabf6b35cf01dcb0febe38ad9405a1289bac66f3360c1206efbcb46"
+          },
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "denied",
+                "detail": {
+                  "code": "routes.tool:get_compensation.pre_invocation[0]",
+                  "reason": "access denied"
+                },
+                "phase": "sequential",
+                "plugin": "apl::tool::get_compensation::pre"
+              }
+            ],
+            "verdict": {
+              "deny": {
+                "code": "routes.tool:get_compensation.pre_invocation[0]",
+                "reason": "access denied"
+              }
+            }
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "db50458625bd4459",
+            "trace_id": "4306c6085380446492c39d3b72ba014c"
+          },
+          "aid.stream": {
+            "emission_seq": 7,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 5
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "55e6c4a95a4b3a949effe22e9ff4605658a3f82b33ec100eb4807f847d7785d0",
+      "previous_hash": "3a35f7b0e9cd60815c5c1b0e71e6d2d30fd85c87f45302b200146a0c25fc8591",
+      "chain_position": 6,
+      "written_ts": 1796836115955,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000005",
+      "input_hash": "879ab8e9a7f367c15e97432a5be64a63eafa3c76128645e4c32f453c186f67c8",
+      "writer_signature": "3044022059b289568b9b34ad143487b5e4604cf9f2fb946556cdf693593b4128cf6ca8d20220552409a28e2362d3db4c5e37d5032fe474b23caede0bc9d3bfa207e2e199787d",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Denied\",\"action_id\":2,\"activity_id\":99,\"activity_name\":\"Invoke Tool\",\"actor\":{\"roles\":[\"engineer\"],\"user\":{\"groups\":[\"engineering\"],\"uid\":\"91b92959-6bdb-4a33-b94f-86255b332be3\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s02-53958\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"api\":{\"request\":{\"uid\":\"1\"}},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"978391ad0a5039f2e9c72b236888d83601e6e00226d4e6e40ea6b7deb3c6311e\"},\"type_uid\":600300,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000004\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000005\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Blocked\",\"disposition_id\":2,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000005\",\"version\":\"1.9.0\"},\"severity_id\":1,\"status_code\":\"routes.tool:get_compensation.pre_invocation[0]\",\"status_detail\":\"access denied\",\"status_id\":2,\"time\":\"2026-12-09T17:08:35.504Z\",\"tool\":{\"name\":\"get_compensation\",\"namespace\":null,\"uid\":\"1\"},\"type_uid\":600399,\"unmapped\":{\"aid.content\":{\"input_hash\":\"sha256:334156fd6eabf6b35cf01dcb0febe38ad9405a1289bac66f3360c1206efbcb46\",\"output_hash\":\"sha256:334156fd6eabf6b35cf01dcb0febe38ad9405a1289bac66f3360c1206efbcb46\"},\"aid.decision\":{\"steps\":[{\"action\":\"denied\",\"detail\":{\"code\":\"routes.tool:get_compensation.pre_invocation[0]\",\"reason\":\"access denied\"},\"phase\":\"sequential\",\"plugin\":\"apl::tool::get_compensation::pre\"}],\"verdict\":{\"deny\":{\"code\":\"routes.tool:get_compensation.pre_invocation[0]\",\"reason\":\"access denied\"}}},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"db50458625bd4459\",\"trace_id\":\"4306c6085380446492c39d3b72ba014c\"},\"aid.stream\":{\"emission_seq\":7,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":5}}}"
+    },
+    {
+      "entry_id": "6f3dca2d-de4d-4e84-9ecb-44ba7be9e7cd",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 0,
+        "activity_name": "Unknown",
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "879ab8e9a7f367c15e97432a5be64a63eafa3c76128645e4c32f453c186f67c8"
+              },
+              "type_uid": 600399,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000005"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000006"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000006",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:36.219Z",
+        "type_uid": 600300,
+        "unmapped": {
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-user"
+              },
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-client"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "a89a4026f2024ad7",
+            "trace_id": "771afc5162e0415194471802c1a320e2"
+          },
+          "aid.stream": {
+            "emission_seq": 8,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 6
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "0392dbb813d20c17a3f79e0a77a4c95b59143b8343e8dc106a8740e11cd8ad0d",
+      "previous_hash": "55e6c4a95a4b3a949effe22e9ff4605658a3f82b33ec100eb4807f847d7785d0",
+      "chain_position": 7,
+      "written_ts": 1796836116686,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000006",
+      "input_hash": "11fba5c6a0f7606fd434056db2f66833375b08821a2181db3edae139e1906c27",
+      "writer_signature": "3046022100d18e8c820e208e9f09d7e20b4558db25e9da7e00dc38027cf8b413060b92d994022100fe03a859db9a9cdf055e893cb4956223c92a81f7c805b453eaabcfed8b441132",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":0,\"activity_name\":\"Unknown\",\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"879ab8e9a7f367c15e97432a5be64a63eafa3c76128645e4c32f453c186f67c8\"},\"type_uid\":600399,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000005\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000006\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000006\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:36.219Z\",\"type_uid\":600300,\"unmapped\":{\"aid.decision\":{\"steps\":[{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-user\"},{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-client\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"a89a4026f2024ad7\",\"trace_id\":\"771afc5162e0415194471802c1a320e2\"},\"aid.stream\":{\"emission_seq\":8,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":6}}}"
+    },
+    {
+      "entry_id": "071f104e-48cc-4cef-8f96-26cf5dfcd67d",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Allowed",
+        "action_id": 1,
+        "activity_id": 99,
+        "activity_name": "Invoke Tool",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s03-54008",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "api": {
+          "request": {
+            "uid": "1"
+          }
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "11fba5c6a0f7606fd434056db2f66833375b08821a2181db3edae139e1906c27"
+              },
+              "type_uid": 600300,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000006"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000007"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000007",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:36.221Z",
+        "tool": {
+          "name": "fetch_doc",
+          "namespace": null,
+          "uid": "1"
+        },
+        "type_uid": 600399,
+        "unmapped": {
+          "aid.content": {
+            "input_hash": "sha256:8d968bd0a5f15b072a7eeaefa1347247424207c481d25286e69491ee94f37993",
+            "output_hash": "sha256:8d968bd0a5f15b072a7eeaefa1347247424207c481d25286e69491ee94f37993"
+          },
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "allowed",
+                "phase": "sequential",
+                "plugin": "apl::tool::fetch_doc::pre"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "d2c325e9c6bd4f28",
+            "trace_id": "e9e068f77027463b966b97135d05108f"
+          },
+          "aid.stream": {
+            "emission_seq": 9,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 7
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "013c5b4e63a5cd252d0ca8a2cf1ef859ce4c780d53a1d81522652b5b22cb41a3",
+      "previous_hash": "0392dbb813d20c17a3f79e0a77a4c95b59143b8343e8dc106a8740e11cd8ad0d",
+      "chain_position": 8,
+      "written_ts": 1796836116693,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000007",
+      "input_hash": "ebda6a46588b050855a8866115bb8e6512660000d3b8836db2992cd0d3d36222",
+      "writer_signature": "3045022100db4d2fa90ed4785b94b8aa1b45e9058bcc44c8597bc2d7e0f1d9ce772cbb405102201ea11990e0b6e6d79b5726bb982924737dc3e101fe103430cf7dae265ee2b64c",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Allowed\",\"action_id\":1,\"activity_id\":99,\"activity_name\":\"Invoke Tool\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s03-54008\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"api\":{\"request\":{\"uid\":\"1\"}},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"11fba5c6a0f7606fd434056db2f66833375b08821a2181db3edae139e1906c27\"},\"type_uid\":600300,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000006\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000007\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000007\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:36.221Z\",\"tool\":{\"name\":\"fetch_doc\",\"namespace\":null,\"uid\":\"1\"},\"type_uid\":600399,\"unmapped\":{\"aid.content\":{\"input_hash\":\"sha256:8d968bd0a5f15b072a7eeaefa1347247424207c481d25286e69491ee94f37993\",\"output_hash\":\"sha256:8d968bd0a5f15b072a7eeaefa1347247424207c481d25286e69491ee94f37993\"},\"aid.decision\":{\"steps\":[{\"action\":\"allowed\",\"phase\":\"sequential\",\"plugin\":\"apl::tool::fetch_doc::pre\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"d2c325e9c6bd4f28\",\"trace_id\":\"e9e068f77027463b966b97135d05108f\"},\"aid.stream\":{\"emission_seq\":9,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":7}}}"
+    },
+    {
+      "entry_id": "608fc123-6139-4282-9463-75d212d25398",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Allowed",
+        "action_id": 1,
+        "activity_id": 99,
+        "activity_name": "Invoke Tool",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s03-54008",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "ebda6a46588b050855a8866115bb8e6512660000d3b8836db2992cd0d3d36222"
+              },
+              "type_uid": 600399,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000007"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000008"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000008",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "status_id": 1,
+        "time": "2026-12-09T17:08:36.224Z",
+        "type_uid": 600399,
+        "unmapped": {
+          "aid.content": {
+            "input_hash": "sha256:1a5d89cc9eeccb82df245bf9eac46647a2db55776ac6b15fdf96e8c7de3a5c37",
+            "output_hash": "sha256:1a5d89cc9eeccb82df245bf9eac46647a2db55776ac6b15fdf96e8c7de3a5c37"
+          },
+          "aid.decision": {
+            "steps": [],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "5cf87c96a140446a",
+            "trace_id": "76dae81ed1384fc2b4ed4657f7b9a1a2"
+          },
+          "aid.stream": {
+            "emission_seq": 10,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 8
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "6b8e4d7c785c8cd5f03c49e2f668fc9e5df914dc56f58db8ae86132959b51ad7",
+      "previous_hash": "013c5b4e63a5cd252d0ca8a2cf1ef859ce4c780d53a1d81522652b5b22cb41a3",
+      "chain_position": 9,
+      "written_ts": 1796836116696,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000008",
+      "input_hash": "bcbb2334052e1d47d8cad4512e3f26715f105fc5f1a0c33fa724fa7c8ac6a2f1",
+      "writer_signature": "3046022100b545e5bf4d97fefbb85f5387abeb73b71b1b60535e6c9649fe306965ae2d0748022100efd9a44900bdaf768f0a2cdc8e05a44fbb15ccc5fa015e4ff5c92a37412a76a3",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Allowed\",\"action_id\":1,\"activity_id\":99,\"activity_name\":\"Invoke Tool\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s03-54008\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"ebda6a46588b050855a8866115bb8e6512660000d3b8836db2992cd0d3d36222\"},\"type_uid\":600399,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000007\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000008\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000008\",\"version\":\"1.9.0\"},\"severity_id\":1,\"status_id\":1,\"time\":\"2026-12-09T17:08:36.224Z\",\"type_uid\":600399,\"unmapped\":{\"aid.content\":{\"input_hash\":\"sha256:1a5d89cc9eeccb82df245bf9eac46647a2db55776ac6b15fdf96e8c7de3a5c37\",\"output_hash\":\"sha256:1a5d89cc9eeccb82df245bf9eac46647a2db55776ac6b15fdf96e8c7de3a5c37\"},\"aid.decision\":{\"steps\":[],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"5cf87c96a140446a\",\"trace_id\":\"76dae81ed1384fc2b4ed4657f7b9a1a2\"},\"aid.stream\":{\"emission_seq\":10,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":8}}}"
+    },
+    {
+      "entry_id": "6b16e13a-8795-4deb-a789-655da6e10de8",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 0,
+        "activity_name": "Unknown",
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "bcbb2334052e1d47d8cad4512e3f26715f105fc5f1a0c33fa724fa7c8ac6a2f1"
+              },
+              "type_uid": 600399,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000008"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000009"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000009",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:36.227Z",
+        "type_uid": 600300,
+        "unmapped": {
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-user"
+              },
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-client"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "8930adb4fc4e4dd2",
+            "trace_id": "00aced9e8f5c419a909a2ff86ad766a6"
+          },
+          "aid.stream": {
+            "emission_seq": 11,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 9
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "8d4acc243dcfb503b49652c77dc9ef23c9c81da3c19394be4a76e7ca7b29861d",
+      "previous_hash": "6b8e4d7c785c8cd5f03c49e2f668fc9e5df914dc56f58db8ae86132959b51ad7",
+      "chain_position": 10,
+      "written_ts": 1796836116698,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000009",
+      "input_hash": "05eac01cd43dd49ca7fea968330de067ff132111080c816ffb61067166137fe5",
+      "writer_signature": "3045022100c0addb72f948cacee6db879aadd6ec3849a46ef3069b6d61f5ac19911f590acf02204ace9a30c595b3f92c5e70e9f0207f385bc7851f326bfbaeaaf745ec45d74058",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":0,\"activity_name\":\"Unknown\",\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"bcbb2334052e1d47d8cad4512e3f26715f105fc5f1a0c33fa724fa7c8ac6a2f1\"},\"type_uid\":600399,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000008\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000009\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000009\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:36.227Z\",\"type_uid\":600300,\"unmapped\":{\"aid.decision\":{\"steps\":[{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-user\"},{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-client\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"8930adb4fc4e4dd2\",\"trace_id\":\"00aced9e8f5c419a909a2ff86ad766a6\"},\"aid.stream\":{\"emission_seq\":11,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":9}}}"
+    },
+    {
+      "entry_id": "18f5c833-93d7-486b-99a1-8394718d55b0",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 0,
+        "activity_name": "Unknown",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s03-54008",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "05eac01cd43dd49ca7fea968330de067ff132111080c816ffb61067166137fe5"
+              },
+              "type_uid": 600300,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000009"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000010"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000010",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:36.236Z",
+        "type_uid": 600300,
+        "unmapped": {
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "workday-oauth"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "06868572cf1d4d0e",
+            "trace_id": "c6b19a04643344a8a16aca0d6ab3178a"
+          },
+          "aid.stream": {
+            "emission_seq": 14,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 10
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "e58ad65e8ffa41fa19509caaac5b6ba29f781194bf0022e16e64d1ed19e00c2d",
+      "previous_hash": "8d4acc243dcfb503b49652c77dc9ef23c9c81da3c19394be4a76e7ca7b29861d",
+      "chain_position": 11,
+      "written_ts": 1796836116701,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000010",
+      "input_hash": "c445979d44975d36299ba0826d9a7b023612347bca82e2cc38a98e9251ee426f",
+      "writer_signature": "3045022013c01ba9210d08aada636805d69d8c0740c0be3222f8a9b1201151cbca940548022100d380b48b459aaf4dcc42f0e72c4a1740baedb798e00b33aae023cb038c7d001f",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":0,\"activity_name\":\"Unknown\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s03-54008\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"05eac01cd43dd49ca7fea968330de067ff132111080c816ffb61067166137fe5\"},\"type_uid\":600300,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000009\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000010\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000010\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:36.236Z\",\"type_uid\":600300,\"unmapped\":{\"aid.decision\":{\"steps\":[{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"workday-oauth\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"06868572cf1d4d0e\",\"trace_id\":\"c6b19a04643344a8a16aca0d6ab3178a\"},\"aid.stream\":{\"emission_seq\":14,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":10}}}"
+    },
+    {
+      "entry_id": "8c8722a6-5072-4bda-be68-efda49260bc9",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 99,
+        "activity_name": "Invoke Tool",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s03-54008",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "api": {
+          "request": {
+            "uid": "2"
+          }
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "c445979d44975d36299ba0826d9a7b023612347bca82e2cc38a98e9251ee426f"
+              },
+              "type_uid": 600300,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000010"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000011"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000011",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:36.238Z",
+        "tool": {
+          "name": "get_compensation",
+          "namespace": null,
+          "uid": "2"
+        },
+        "type_uid": 600399,
+        "unmapped": {
+          "aid.content": {
+            "input_hash": "sha256:9238bfd9f19afcd3669c5119aaf94cd0ce063e1c6626c6955cee1f86d1f20e9f",
+            "output_hash": "sha256:9238bfd9f19afcd3669c5119aaf94cd0ce063e1c6626c6955cee1f86d1f20e9f"
+          },
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_extensions",
+                "phase": "sequential",
+                "plugin": "apl::tool::get_compensation::pre"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "04e2025cb22d4a35",
+            "trace_id": "91b688d9e0654047aaed28196522d6be"
+          },
+          "aid.stream": {
+            "emission_seq": 15,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 11
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "30909083c56af5997b741acd4a8bdf7e95bdedb02e2a1b1046beb4fd82ce5d9d",
+      "previous_hash": "e58ad65e8ffa41fa19509caaac5b6ba29f781194bf0022e16e64d1ed19e00c2d",
+      "chain_position": 12,
+      "written_ts": 1796836116703,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000011",
+      "input_hash": "f8ce4313c7e19ac6e3a094039fac1daa1a0840a7b736844fa0a1b34e7aefbc72",
+      "writer_signature": "3045022100dddce952716d5ebd70ca4db17379c97829612228225e3344d4b47e2e6f9e1ee502200235360dd559c107eeb00ee2a5f2c03baf517174966489593daec93ca8f1b7f9",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":99,\"activity_name\":\"Invoke Tool\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s03-54008\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"api\":{\"request\":{\"uid\":\"2\"}},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"c445979d44975d36299ba0826d9a7b023612347bca82e2cc38a98e9251ee426f\"},\"type_uid\":600300,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000010\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000011\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000011\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:36.238Z\",\"tool\":{\"name\":\"get_compensation\",\"namespace\":null,\"uid\":\"2\"},\"type_uid\":600399,\"unmapped\":{\"aid.content\":{\"input_hash\":\"sha256:9238bfd9f19afcd3669c5119aaf94cd0ce063e1c6626c6955cee1f86d1f20e9f\",\"output_hash\":\"sha256:9238bfd9f19afcd3669c5119aaf94cd0ce063e1c6626c6955cee1f86d1f20e9f\"},\"aid.decision\":{\"steps\":[{\"action\":\"modified_extensions\",\"phase\":\"sequential\",\"plugin\":\"apl::tool::get_compensation::pre\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"04e2025cb22d4a35\",\"trace_id\":\"91b688d9e0654047aaed28196522d6be\"},\"aid.stream\":{\"emission_seq\":15,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":11}}}"
+    },
+    {
+      "entry_id": "c06bdabe-5d5a-4285-9265-b697acbe7f59",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 99,
+        "activity_name": "Invoke Tool",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s03-54008",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "f8ce4313c7e19ac6e3a094039fac1daa1a0840a7b736844fa0a1b34e7aefbc72"
+              },
+              "type_uid": 600399,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000011"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000012"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000012",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "status_id": 1,
+        "time": "2026-12-09T17:08:36.243Z",
+        "type_uid": 600399,
+        "unmapped": {
+          "aid.content": {
+            "input_hash": "sha256:adb6cb74183dda7954052f65f0c217d6d98b7ed680b89eb189b9869d94c7fa25",
+            "output_hash": "sha256:adb6cb74183dda7954052f65f0c217d6d98b7ed680b89eb189b9869d94c7fa25"
+          },
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_extensions",
+                "phase": "sequential",
+                "plugin": "apl::tool::get_compensation::post"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "af886e93d0194b3a",
+            "trace_id": "42339d6e875149d2838a5035740a740a"
+          },
+          "aid.stream": {
+            "emission_seq": 16,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 12
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "0770b49621b298d8a839b5797935d39f1a2f7858d9b6c5023590bc166db16a22",
+      "previous_hash": "30909083c56af5997b741acd4a8bdf7e95bdedb02e2a1b1046beb4fd82ce5d9d",
+      "chain_position": 13,
+      "written_ts": 1796836116705,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000012",
+      "input_hash": "cd883c2ab0a88b41eacadcbab8fd6d1e38567608e3d9c517ce19a04f2665fe97",
+      "writer_signature": "30450220285b646dd435f773d9acc1f855d0fa07ff4a406ccaf065f05750eae515a64def0221009fb9b42bc2226540c2cb64efa3a82e83096a8685db2b80e5471266b4f57a4c32",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":99,\"activity_name\":\"Invoke Tool\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s03-54008\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"f8ce4313c7e19ac6e3a094039fac1daa1a0840a7b736844fa0a1b34e7aefbc72\"},\"type_uid\":600399,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000011\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000012\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000012\",\"version\":\"1.9.0\"},\"severity_id\":1,\"status_id\":1,\"time\":\"2026-12-09T17:08:36.243Z\",\"type_uid\":600399,\"unmapped\":{\"aid.content\":{\"input_hash\":\"sha256:adb6cb74183dda7954052f65f0c217d6d98b7ed680b89eb189b9869d94c7fa25\",\"output_hash\":\"sha256:adb6cb74183dda7954052f65f0c217d6d98b7ed680b89eb189b9869d94c7fa25\"},\"aid.decision\":{\"steps\":[{\"action\":\"modified_extensions\",\"phase\":\"sequential\",\"plugin\":\"apl::tool::get_compensation::post\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"af886e93d0194b3a\",\"trace_id\":\"42339d6e875149d2838a5035740a740a\"},\"aid.stream\":{\"emission_seq\":16,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":12}}}"
+    },
+    {
+      "entry_id": "d965ac55-ea08-427a-8391-fc5fc5451929",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 0,
+        "activity_name": "Unknown",
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "cd883c2ab0a88b41eacadcbab8fd6d1e38567608e3d9c517ce19a04f2665fe97"
+              },
+              "type_uid": 600399,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000012"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000013"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000013",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:36.247Z",
+        "type_uid": 600300,
+        "unmapped": {
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-user"
+              },
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-client"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "f125b2f28ab1473f",
+            "trace_id": "406098c804b44e6fbd71bf4469cd0a95"
+          },
+          "aid.stream": {
+            "emission_seq": 17,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 13
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "2807e00a46938537a41be9c1c102eac30d6abd979ab07a6f6eddb45601e3b1c1",
+      "previous_hash": "0770b49621b298d8a839b5797935d39f1a2f7858d9b6c5023590bc166db16a22",
+      "chain_position": 14,
+      "written_ts": 1796836116707,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000013",
+      "input_hash": "2631f2c0b3cd90f93262cb30656f2eb2c0ace3e8a13017fd72f4f01ccb96f1dd",
+      "writer_signature": "304502210095eb4f0926ffd308c7022be8f9be19f2ce2008e3c4104404ebd3daebeecafe720220185cfa36c49adfe9ab61ac499e3c9fad3691683db213c1ef51a83d97dd83173b",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":0,\"activity_name\":\"Unknown\",\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"cd883c2ab0a88b41eacadcbab8fd6d1e38567608e3d9c517ce19a04f2665fe97\"},\"type_uid\":600399,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000012\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000013\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000013\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:36.247Z\",\"type_uid\":600300,\"unmapped\":{\"aid.decision\":{\"steps\":[{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-user\"},{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-client\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"f125b2f28ab1473f\",\"trace_id\":\"406098c804b44e6fbd71bf4469cd0a95\"},\"aid.stream\":{\"emission_seq\":17,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":13}}}"
+    },
+    {
+      "entry_id": "07d2dd9d-b3fb-45ec-9549-2619c35c28e3",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Denied",
+        "action_id": 2,
+        "activity_id": 99,
+        "activity_name": "Invoke Tool",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s03-54008",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "api": {
+          "request": {
+            "uid": "3"
+          }
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "2631f2c0b3cd90f93262cb30656f2eb2c0ace3e8a13017fd72f4f01ccb96f1dd"
+              },
+              "type_uid": 600300,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000013"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000014"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Blocked",
+        "disposition_id": 2,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000014",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "status_code": "session_tainted_secret",
+        "status_detail": "external email blocked: this session accessed secret data",
+        "status_id": 2,
+        "time": "2026-12-09T17:08:36.249Z",
+        "tool": {
+          "name": "send_email",
+          "namespace": null,
+          "uid": "3"
+        },
+        "type_uid": 600399,
+        "unmapped": {
+          "aid.content": {
+            "input_hash": "sha256:df31b409760a92c1dfa163a7d98b118ccf1d0ca10fb71f62da923f3df2d72b83",
+            "output_hash": "sha256:df31b409760a92c1dfa163a7d98b118ccf1d0ca10fb71f62da923f3df2d72b83"
+          },
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "denied",
+                "detail": {
+                  "code": "session_tainted_secret",
+                  "reason": "external email blocked: this session accessed secret data"
+                },
+                "phase": "sequential",
+                "plugin": "apl::tool::send_email::pre"
+              }
+            ],
+            "verdict": {
+              "deny": {
+                "code": "session_tainted_secret",
+                "reason": "external email blocked: this session accessed secret data"
+              }
+            }
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "99f7b2656b4c4be6",
+            "trace_id": "a061c885dbdf4f098313ea4be328c330"
+          },
+          "aid.stream": {
+            "emission_seq": 18,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 14
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "cd70abe9fdc75a52392829979e2bf54e337d21370539145bfd593c3b652b9067",
+      "previous_hash": "2807e00a46938537a41be9c1c102eac30d6abd979ab07a6f6eddb45601e3b1c1",
+      "chain_position": 15,
+      "written_ts": 1796836116710,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000014",
+      "input_hash": "92628d5b244d1bbce0d88878eadb1478b2af99afd8c28e97bd5805b4344d4052",
+      "writer_signature": "304502207d08acf6231ce7acbad9a760b29d5b2bf52cf04f39f09773bd5fbaeb88285a8e022100a4ada70c5f519e927f3531bdcf0323402e46dc768503ec1be659b99deb2e7ee1",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Denied\",\"action_id\":2,\"activity_id\":99,\"activity_name\":\"Invoke Tool\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s03-54008\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"api\":{\"request\":{\"uid\":\"3\"}},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"2631f2c0b3cd90f93262cb30656f2eb2c0ace3e8a13017fd72f4f01ccb96f1dd\"},\"type_uid\":600300,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000013\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000014\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Blocked\",\"disposition_id\":2,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000014\",\"version\":\"1.9.0\"},\"severity_id\":1,\"status_code\":\"session_tainted_secret\",\"status_detail\":\"external email blocked: this session accessed secret data\",\"status_id\":2,\"time\":\"2026-12-09T17:08:36.249Z\",\"tool\":{\"name\":\"send_email\",\"namespace\":null,\"uid\":\"3\"},\"type_uid\":600399,\"unmapped\":{\"aid.content\":{\"input_hash\":\"sha256:df31b409760a92c1dfa163a7d98b118ccf1d0ca10fb71f62da923f3df2d72b83\",\"output_hash\":\"sha256:df31b409760a92c1dfa163a7d98b118ccf1d0ca10fb71f62da923f3df2d72b83\"},\"aid.decision\":{\"steps\":[{\"action\":\"denied\",\"detail\":{\"code\":\"session_tainted_secret\",\"reason\":\"external email blocked: this session accessed secret data\"},\"phase\":\"sequential\",\"plugin\":\"apl::tool::send_email::pre\"}],\"verdict\":{\"deny\":{\"code\":\"session_tainted_secret\",\"reason\":\"external email blocked: this session accessed secret data\"}}},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"99f7b2656b4c4be6\",\"trace_id\":\"a061c885dbdf4f098313ea4be328c330\"},\"aid.stream\":{\"emission_seq\":18,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":14}}}"
+    },
+    {
+      "entry_id": "70fed590-7568-4ed4-8f8a-57a07711b186",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 0,
+        "activity_name": "Unknown",
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "92628d5b244d1bbce0d88878eadb1478b2af99afd8c28e97bd5805b4344d4052"
+              },
+              "type_uid": 600399,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000014"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000015"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000015",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:36.950Z",
+        "type_uid": 600300,
+        "unmapped": {
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-user"
+              },
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-client"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "7eb3bdd948e1441b",
+            "trace_id": "2d80f4c21ccc440dbd2aaad8a2a0574c"
+          },
+          "aid.stream": {
+            "emission_seq": 19,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 15
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "6edacb294c23e876937f4e28c3cef9abf350b5908ee7fe1940f5b772202a45f4",
+      "previous_hash": "cd70abe9fdc75a52392829979e2bf54e337d21370539145bfd593c3b652b9067",
+      "chain_position": 16,
+      "written_ts": 1796836117520,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000015",
+      "input_hash": "eb67a473866c053b0c32c28b7c462175251e869f6458d62d3a142493f4a927de",
+      "writer_signature": "3045022072e69d682fdb01a7c60ece25386db86ebcdf6ee2edf19350328adc31a3058302022100e2ab6d86bfb8d93e9e3637ed74f9ee130a2449f039a19c2f26f534af1c3f1d67",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":0,\"activity_name\":\"Unknown\",\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"92628d5b244d1bbce0d88878eadb1478b2af99afd8c28e97bd5805b4344d4052\"},\"type_uid\":600399,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000014\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000015\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000015\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:36.950Z\",\"type_uid\":600300,\"unmapped\":{\"aid.decision\":{\"steps\":[{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-user\"},{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-client\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"7eb3bdd948e1441b\",\"trace_id\":\"2d80f4c21ccc440dbd2aaad8a2a0574c\"},\"aid.stream\":{\"emission_seq\":19,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":15}}}"
+    },
+    {
+      "entry_id": "cc61303a-6e21-43ea-86ff-1490579da81e",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 0,
+        "activity_name": "Unknown",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "db3dea3b-24fb-4fab-8a1c-e91aa52ab63d"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s04-54059",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "eb67a473866c053b0c32c28b7c462175251e869f6458d62d3a142493f4a927de"
+              },
+              "type_uid": 600300,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000015"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000016"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000016",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:36.966Z",
+        "type_uid": 600300,
+        "unmapped": {
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "workday-oauth"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "1cc26520cc17402c",
+            "trace_id": "fe85a47b24884574a1addc7740a25d40"
+          },
+          "aid.stream": {
+            "emission_seq": 22,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 16
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "35fcc1648e854ae7c43ed62dc5de33382efea84ca6ede7bdc17badc4828007dd",
+      "previous_hash": "6edacb294c23e876937f4e28c3cef9abf350b5908ee7fe1940f5b772202a45f4",
+      "chain_position": 17,
+      "written_ts": 1796836117527,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000016",
+      "input_hash": "3c0b2e3423d85fff92ddb4ee54cea09037d13d14ddf421bed0045cee58760980",
+      "writer_signature": "3046022100fe478b9dd1f49daf6ab234aacf836ff861aacc0e3937d55ddee9e32aa184a15a022100f8645a406769b07a318582bddeec4837f1b28c6da4afd19ed9a112012ac7f04a",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":0,\"activity_name\":\"Unknown\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"db3dea3b-24fb-4fab-8a1c-e91aa52ab63d\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s04-54059\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"eb67a473866c053b0c32c28b7c462175251e869f6458d62d3a142493f4a927de\"},\"type_uid\":600300,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000015\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000016\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000016\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:36.966Z\",\"type_uid\":600300,\"unmapped\":{\"aid.decision\":{\"steps\":[{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"workday-oauth\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"1cc26520cc17402c\",\"trace_id\":\"fe85a47b24884574a1addc7740a25d40\"},\"aid.stream\":{\"emission_seq\":22,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":16}}}"
+    },
+    {
+      "entry_id": "a9636958-771e-4b34-ad51-e62a08c8bfb0",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 99,
+        "activity_name": "Invoke Tool",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "db3dea3b-24fb-4fab-8a1c-e91aa52ab63d"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s04-54059",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "api": {
+          "request": {
+            "uid": "1"
+          }
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "3c0b2e3423d85fff92ddb4ee54cea09037d13d14ddf421bed0045cee58760980"
+              },
+              "type_uid": 600300,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000016"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000017"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000017",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:36.969Z",
+        "tool": {
+          "name": "get_compensation",
+          "namespace": null,
+          "uid": "1"
+        },
+        "type_uid": 600399,
+        "unmapped": {
+          "aid.content": {
+            "input_hash": "sha256:195705b0920e094d21d6de2d4e01477a87dd60247419188b6f5dfd31fbce9e9a",
+            "output_hash": "sha256:195705b0920e094d21d6de2d4e01477a87dd60247419188b6f5dfd31fbce9e9a"
+          },
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_extensions",
+                "phase": "sequential",
+                "plugin": "apl::tool::get_compensation::pre"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "c9a5b2a49073402d",
+            "trace_id": "76f9744fe28b47bea39f6780814872fb"
+          },
+          "aid.stream": {
+            "emission_seq": 23,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 17
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "ceeff6c8493d49870c3040d133edfa387e5e9b34f59a477c4a09d4641798f277",
+      "previous_hash": "35fcc1648e854ae7c43ed62dc5de33382efea84ca6ede7bdc17badc4828007dd",
+      "chain_position": 18,
+      "written_ts": 1796836117531,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000017",
+      "input_hash": "dc9ba8504abfa8128d8551cdd1d104a8d009c3a8423a7c4a91ec5f678d7fce7e",
+      "writer_signature": "3044022018f267c43a6be296a50847d73e20908bd9d85833976168dba41d57fe1136bb4c02206660908006e18918309a0c35358db153e17b7af62fe0e2988646383300be44bf",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":99,\"activity_name\":\"Invoke Tool\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"db3dea3b-24fb-4fab-8a1c-e91aa52ab63d\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s04-54059\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"api\":{\"request\":{\"uid\":\"1\"}},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"3c0b2e3423d85fff92ddb4ee54cea09037d13d14ddf421bed0045cee58760980\"},\"type_uid\":600300,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000016\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000017\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000017\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:36.969Z\",\"tool\":{\"name\":\"get_compensation\",\"namespace\":null,\"uid\":\"1\"},\"type_uid\":600399,\"unmapped\":{\"aid.content\":{\"input_hash\":\"sha256:195705b0920e094d21d6de2d4e01477a87dd60247419188b6f5dfd31fbce9e9a\",\"output_hash\":\"sha256:195705b0920e094d21d6de2d4e01477a87dd60247419188b6f5dfd31fbce9e9a\"},\"aid.decision\":{\"steps\":[{\"action\":\"modified_extensions\",\"phase\":\"sequential\",\"plugin\":\"apl::tool::get_compensation::pre\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"c9a5b2a49073402d\",\"trace_id\":\"76f9744fe28b47bea39f6780814872fb\"},\"aid.stream\":{\"emission_seq\":23,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":17}}}"
+    },
+    {
+      "entry_id": "7b85d52f-2478-45e6-90b6-1d32ce36c762",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 99,
+        "activity_name": "Invoke Tool",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "db3dea3b-24fb-4fab-8a1c-e91aa52ab63d"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s04-54059",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "dc9ba8504abfa8128d8551cdd1d104a8d009c3a8423a7c4a91ec5f678d7fce7e"
+              },
+              "type_uid": 600399,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000017"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000018"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000018",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "status_id": 1,
+        "time": "2026-12-09T17:08:36.974Z",
+        "type_uid": 600399,
+        "unmapped": {
+          "aid.content": {
+            "input_hash": "sha256:6c97ff1eb659a97d60b419d4f60d01c603d060134eb47dc8c9d0e08abb806f4d",
+            "output_hash": "sha256:360dbb10eae7f5462a5f1d9d8944ad3aabef93b88dcf1d4a11e993bdaab758f1"
+          },
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "apl::tool::get_compensation::post"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "3dfe13a00d2b4ace",
+            "trace_id": "e90e08b1659d41c38a11fc999017202f"
+          },
+          "aid.stream": {
+            "emission_seq": 24,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 18
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "756bce29ee2b1e0f8e0b5b146ef3803da23cc65944c3bdb39ef0dec4b06361b3",
+      "previous_hash": "ceeff6c8493d49870c3040d133edfa387e5e9b34f59a477c4a09d4641798f277",
+      "chain_position": 19,
+      "written_ts": 1796836117534,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000018",
+      "input_hash": "af5369e5df9ff84a56cfdf672eb294026cd1a53c488bdd3b1d2ff1c579a41c98",
+      "writer_signature": "30450221008fbf0eb7874494bd9731d2b994356c68a02db8f4e4b0ac8b85a14a5d3006550902206f4b09040172df6f762e1705130e551efc1813d087ea131a71497bec351509d6",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":99,\"activity_name\":\"Invoke Tool\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"db3dea3b-24fb-4fab-8a1c-e91aa52ab63d\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s04-54059\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"dc9ba8504abfa8128d8551cdd1d104a8d009c3a8423a7c4a91ec5f678d7fce7e\"},\"type_uid\":600399,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000017\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000018\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000018\",\"version\":\"1.9.0\"},\"severity_id\":1,\"status_id\":1,\"time\":\"2026-12-09T17:08:36.974Z\",\"type_uid\":600399,\"unmapped\":{\"aid.content\":{\"input_hash\":\"sha256:6c97ff1eb659a97d60b419d4f60d01c603d060134eb47dc8c9d0e08abb806f4d\",\"output_hash\":\"sha256:360dbb10eae7f5462a5f1d9d8944ad3aabef93b88dcf1d4a11e993bdaab758f1\"},\"aid.decision\":{\"steps\":[{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"apl::tool::get_compensation::post\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"3dfe13a00d2b4ace\",\"trace_id\":\"e90e08b1659d41c38a11fc999017202f\"},\"aid.stream\":{\"emission_seq\":24,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":18}}}"
+    },
+    {
+      "entry_id": "ecae6395-025a-4eb5-967e-ec7601510e30",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 0,
+        "activity_name": "Unknown",
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "af5369e5df9ff84a56cfdf672eb294026cd1a53c488bdd3b1d2ff1c579a41c98"
+              },
+              "type_uid": 600399,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000018"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000019"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000019",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:37.726Z",
+        "type_uid": 600300,
+        "unmapped": {
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-user"
+              },
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-client"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "d3ab918f4eae4631",
+            "trace_id": "973804c4576945be92bb97d56b6893ea"
+          },
+          "aid.stream": {
+            "emission_seq": 25,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 19
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "ea366a4ecd668aa89ea9c13eade71192a0366fe603af1f116b90a2eabab804dd",
+      "previous_hash": "756bce29ee2b1e0f8e0b5b146ef3803da23cc65944c3bdb39ef0dec4b06361b3",
+      "chain_position": 20,
+      "written_ts": 1796836119431,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000019",
+      "input_hash": "2e5f951125c8f323f54bba30635174bda3b01b45a7687f9165863ac74a9a0eb0",
+      "writer_signature": "3045022100f13ced47e78d30231a6973063651349773247eac84c55403836989c22a1c10bb022011b36576402b97108928f8b05ccec2891b7d6298b2de1e70d0fc9a89ab4deb66",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":0,\"activity_name\":\"Unknown\",\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"af5369e5df9ff84a56cfdf672eb294026cd1a53c488bdd3b1d2ff1c579a41c98\"},\"type_uid\":600399,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000018\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000019\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000019\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:37.726Z\",\"type_uid\":600300,\"unmapped\":{\"aid.decision\":{\"steps\":[{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-user\"},{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-client\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"d3ab918f4eae4631\",\"trace_id\":\"973804c4576945be92bb97d56b6893ea\"},\"aid.stream\":{\"emission_seq\":25,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":19}}}"
+    },
+    {
+      "entry_id": "9c2c86a4-e94b-4bd0-90f8-c6332f2d9cb7",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 0,
+        "activity_name": "Unknown",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s05-54131",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "2e5f951125c8f323f54bba30635174bda3b01b45a7687f9165863ac74a9a0eb0"
+              },
+              "type_uid": 600300,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000019"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000020"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000020",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:37.734Z",
+        "type_uid": 600300,
+        "unmapped": {
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "workday-oauth"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "e4cc067c7554463c",
+            "trace_id": "64457cd69bff4bd9b8613e947f8004ec"
+          },
+          "aid.stream": {
+            "emission_seq": 28,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 20
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "eecac205c737548a8ae19f438ab65eec7a70809139c22559aa756e7036edd794",
+      "previous_hash": "ea366a4ecd668aa89ea9c13eade71192a0366fe603af1f116b90a2eabab804dd",
+      "chain_position": 21,
+      "written_ts": 1796836119445,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000020",
+      "input_hash": "7201a1ff47ff4a0621378a9d713406c6d7cb24f226a4c4993cf66b74cd8adab0",
+      "writer_signature": "3045022100f781e55807a031617500f22452cb36bc7e7394ab2b90f013265a9df447907252022077ece4ec0de952bc3a9e566d2b489dce7a4b6b79807f60cd93b55aeb5eec06af",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":0,\"activity_name\":\"Unknown\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s05-54131\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"2e5f951125c8f323f54bba30635174bda3b01b45a7687f9165863ac74a9a0eb0\"},\"type_uid\":600300,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000019\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000020\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000020\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:37.734Z\",\"type_uid\":600300,\"unmapped\":{\"aid.decision\":{\"steps\":[{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"workday-oauth\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"e4cc067c7554463c\",\"trace_id\":\"64457cd69bff4bd9b8613e947f8004ec\"},\"aid.stream\":{\"emission_seq\":28,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":20}}}"
+    },
+    {
+      "entry_id": "bba84cb4-b113-4c9d-b178-f54d318fcc2e",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 99,
+        "activity_name": "Invoke Tool",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s05-54131",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "api": {
+          "request": {
+            "uid": "1"
+          }
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "7201a1ff47ff4a0621378a9d713406c6d7cb24f226a4c4993cf66b74cd8adab0"
+              },
+              "type_uid": 600300,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000020"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000021"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000021",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:37.735Z",
+        "tool": {
+          "name": "get_compensation",
+          "namespace": null,
+          "uid": "1"
+        },
+        "type_uid": 600399,
+        "unmapped": {
+          "aid.content": {
+            "input_hash": "sha256:7e7b34a47a577cd922552807d54d2d74ab4e38b1ee754f0eee5021cd91598a3c",
+            "output_hash": "sha256:7e7b34a47a577cd922552807d54d2d74ab4e38b1ee754f0eee5021cd91598a3c"
+          },
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_extensions",
+                "phase": "sequential",
+                "plugin": "apl::tool::get_compensation::pre"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "8babac34003d4943",
+            "trace_id": "e96cf1428cfa432f9c8ba3da27466224"
+          },
+          "aid.stream": {
+            "emission_seq": 29,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 21
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "e77a8f1da23536369fc486ff9754118fca34c4c9b1df6a212bbd152458e2abd6",
+      "previous_hash": "eecac205c737548a8ae19f438ab65eec7a70809139c22559aa756e7036edd794",
+      "chain_position": 22,
+      "written_ts": 1796836119449,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000021",
+      "input_hash": "68859e2d4d22c654fa46dd70fc5a35f625fce7a1d4eae7a8897911286a97395b",
+      "writer_signature": "3045022100f0b1920067852a41cdd328e4093b92822665d1abff42d9f9eafdb3c9652e85a702205624334b709af7906dede9e3ca8126e4c5be181ec80e03772ebeaf7d10b844b8",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":99,\"activity_name\":\"Invoke Tool\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s05-54131\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"api\":{\"request\":{\"uid\":\"1\"}},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"7201a1ff47ff4a0621378a9d713406c6d7cb24f226a4c4993cf66b74cd8adab0\"},\"type_uid\":600300,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000020\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000021\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000021\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:37.735Z\",\"tool\":{\"name\":\"get_compensation\",\"namespace\":null,\"uid\":\"1\"},\"type_uid\":600399,\"unmapped\":{\"aid.content\":{\"input_hash\":\"sha256:7e7b34a47a577cd922552807d54d2d74ab4e38b1ee754f0eee5021cd91598a3c\",\"output_hash\":\"sha256:7e7b34a47a577cd922552807d54d2d74ab4e38b1ee754f0eee5021cd91598a3c\"},\"aid.decision\":{\"steps\":[{\"action\":\"modified_extensions\",\"phase\":\"sequential\",\"plugin\":\"apl::tool::get_compensation::pre\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"8babac34003d4943\",\"trace_id\":\"e96cf1428cfa432f9c8ba3da27466224\"},\"aid.stream\":{\"emission_seq\":29,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":21}}}"
+    },
+    {
+      "entry_id": "9157e78a-9ff9-4444-96b6-1d86e627061b",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 99,
+        "activity_name": "Invoke Tool",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s05-54131",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "68859e2d4d22c654fa46dd70fc5a35f625fce7a1d4eae7a8897911286a97395b"
+              },
+              "type_uid": 600399,
+              "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000021"
+            },
+            "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000022"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000022",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "status_id": 1,
+        "time": "2026-12-09T17:08:37.738Z",
+        "type_uid": 600399,
+        "unmapped": {
+          "aid.content": {
+            "input_hash": "sha256:2899c43950b7b93a2c554ef18698717a0cb0bc801417ff931b0ce2532413a4bd",
+            "output_hash": "sha256:2899c43950b7b93a2c554ef18698717a0cb0bc801417ff931b0ce2532413a4bd"
+          },
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_extensions",
+                "phase": "sequential",
+                "plugin": "apl::tool::get_compensation::post"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "1e010da2ce394cd8",
+            "trace_id": "e66d01770f824a53acb7ac34d2cb8619"
+          },
+          "aid.stream": {
+            "emission_seq": 30,
+            "epoch": 1796836112907009000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 22
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "a4e1190cc6cfcecd2a53039f82840ea7e427caf648eb3d965ce2a5a24bb7e36e",
+      "previous_hash": "e77a8f1da23536369fc486ff9754118fca34c4c9b1df6a212bbd152458e2abd6",
+      "chain_position": 23,
+      "written_ts": 1796836119451,
+      "idempotency_key": "ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000022",
+      "input_hash": "5f90deeab3cc7ecc620fb0846afe0c3cf2f36f5ea0c009eea3fd94df24caecd4",
+      "writer_signature": "30450220127963117377e49ba23866a6a75a9941733507e7f9111a03950c7e59d54d23cd0221008aa951fdc2f6c079dfe0b2612ea3d2fddc39d3f485ffaa57fe49a82c464797f9",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":99,\"activity_name\":\"Invoke Tool\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s05-54131\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"68859e2d4d22c654fa46dd70fc5a35f625fce7a1d4eae7a8897911286a97395b\"},\"type_uid\":600399,\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000021\"},\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-att-000022\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-78c4ec96760e41beb83f546171a7c295-000022\",\"version\":\"1.9.0\"},\"severity_id\":1,\"status_id\":1,\"time\":\"2026-12-09T17:08:37.738Z\",\"type_uid\":600399,\"unmapped\":{\"aid.content\":{\"input_hash\":\"sha256:2899c43950b7b93a2c554ef18698717a0cb0bc801417ff931b0ce2532413a4bd\",\"output_hash\":\"sha256:2899c43950b7b93a2c554ef18698717a0cb0bc801417ff931b0ce2532413a4bd\"},\"aid.decision\":{\"steps\":[{\"action\":\"modified_extensions\",\"phase\":\"sequential\",\"plugin\":\"apl::tool::get_compensation::post\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"1e010da2ce394cd8\",\"trace_id\":\"e66d01770f824a53acb7ac34d2cb8619\"},\"aid.stream\":{\"emission_seq\":30,\"epoch\":1796836112907009000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":22}}}"
+    },
+    {
+      "entry_id": "71bd2cb7-9289-4024-954c-6b418b3914d7",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 0,
+        "activity_name": "Unknown",
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3",
+            "uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-att-000000"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000000",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:38.961Z",
+        "type_uid": 600300,
+        "unmapped": {
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-user"
+              },
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "jwt-client"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "1a7c3a2b25f94c86",
+            "trace_id": "4643859de00e40258dc19294a5918c0d"
+          },
+          "aid.stream": {
+            "emission_seq": 0,
+            "epoch": 1796836118364403000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 0
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "f5627b746e02fcc9bd25524d2a869bcf4c8c3267f312f78132ff315a488711a0",
+      "previous_hash": "a4e1190cc6cfcecd2a53039f82840ea7e427caf648eb3d965ce2a5a24bb7e36e",
+      "chain_position": 24,
+      "written_ts": 1796836119453,
+      "idempotency_key": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000000",
+      "input_hash": "3ba2b7b681624280a907f74b04a582f9b574cc09ffcef21ccdb1d3d76965424c",
+      "writer_signature": "3045022100ead45b0c23b59e081c675579abf5d66bbb22693f46e770297e77d54cf8bc95ce02207a27167c9f7203979c16b73b295b3174fb1c37656b15d84dde873411ed04a9de",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":0,\"activity_name\":\"Unknown\",\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3\",\"uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-att-000000\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000000\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:38.961Z\",\"type_uid\":600300,\"unmapped\":{\"aid.decision\":{\"steps\":[{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-user\"},{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"jwt-client\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"1a7c3a2b25f94c86\",\"trace_id\":\"4643859de00e40258dc19294a5918c0d\"},\"aid.stream\":{\"emission_seq\":0,\"epoch\":1796836118364403000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":0}}}"
+    },
+    {
+      "entry_id": "1fd4cfce-6e30-4d77-b95d-ba9ba92bc0c9",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 0,
+        "activity_name": "Unknown",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s05-54131",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "3ba2b7b681624280a907f74b04a582f9b574cc09ffcef21ccdb1d3d76965424c"
+              },
+              "type_uid": 600300,
+              "uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000000"
+            },
+            "uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-att-000001"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000001",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:38.981Z",
+        "type_uid": 600300,
+        "unmapped": {
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_payload",
+                "phase": "sequential",
+                "plugin": "workday-oauth"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "b091775061b747ba",
+            "trace_id": "1c787d0a5524454f853aef5528063daf"
+          },
+          "aid.stream": {
+            "emission_seq": 3,
+            "epoch": 1796836118364403000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 1
+          },
+          "aid.taint.input_labels": [
+            "secret"
+          ],
+          "cmf.security.labels": [
+            "secret"
+          ]
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "d6ace2098d1c3b23d7d1fd7d578df3d0a121fce6bce9dcd831603a40805d4f54",
+      "previous_hash": "f5627b746e02fcc9bd25524d2a869bcf4c8c3267f312f78132ff315a488711a0",
+      "chain_position": 25,
+      "written_ts": 1796836119455,
+      "idempotency_key": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000001",
+      "input_hash": "35ed9471dd4c0afb59be43ce144a8b39eee5b5694486bfd028d045a58be85cac",
+      "writer_signature": "304402207f1bf2b074ef0acb1e46acc977f3eb4e3852d0f28e55b2c7e14498256efa9fa602205e9fa58d209adf1d945708c912657b562b3473070bbfdbde226bd8cd01a9170a",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":0,\"activity_name\":\"Unknown\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s05-54131\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"3ba2b7b681624280a907f74b04a582f9b574cc09ffcef21ccdb1d3d76965424c\"},\"type_uid\":600300,\"uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000000\"},\"uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-att-000001\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000001\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:38.981Z\",\"type_uid\":600300,\"unmapped\":{\"aid.decision\":{\"steps\":[{\"action\":\"modified_payload\",\"phase\":\"sequential\",\"plugin\":\"workday-oauth\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"b091775061b747ba\",\"trace_id\":\"1c787d0a5524454f853aef5528063daf\"},\"aid.stream\":{\"emission_seq\":3,\"epoch\":1796836118364403000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":1},\"aid.taint.input_labels\":[\"secret\"],\"cmf.security.labels\":[\"secret\"]}}"
+    },
+    {
+      "entry_id": "a737d32e-f221-4cbd-994d-90d2823fbe82",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 99,
+        "activity_name": "Invoke Tool",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s05-54131",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "api": {
+          "request": {
+            "uid": "1"
+          }
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "35ed9471dd4c0afb59be43ce144a8b39eee5b5694486bfd028d045a58be85cac"
+              },
+              "type_uid": 600300,
+              "uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000001"
+            },
+            "uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-att-000002"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000002",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "time": "2026-12-09T17:08:38.982Z",
+        "tool": {
+          "name": "get_compensation",
+          "namespace": null,
+          "uid": "1"
+        },
+        "type_uid": 600399,
+        "unmapped": {
+          "aid.content": {
+            "input_hash": "sha256:7e7b34a47a577cd922552807d54d2d74ab4e38b1ee754f0eee5021cd91598a3c",
+            "output_hash": "sha256:7e7b34a47a577cd922552807d54d2d74ab4e38b1ee754f0eee5021cd91598a3c"
+          },
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_extensions",
+                "phase": "sequential",
+                "plugin": "apl::tool::get_compensation::pre"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "bd818bc516244006",
+            "trace_id": "4098c391b8224bc48734a2b97f456d02"
+          },
+          "aid.stream": {
+            "emission_seq": 4,
+            "epoch": 1796836118364403000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 2
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "6f7ccc47e46857c9b9b64015efa5868da6957d032410d76b98e8e7b0485acc6a",
+      "previous_hash": "d6ace2098d1c3b23d7d1fd7d578df3d0a121fce6bce9dcd831603a40805d4f54",
+      "chain_position": 26,
+      "written_ts": 1796836119457,
+      "idempotency_key": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000002",
+      "input_hash": "71ab544a0be83e279d6403e48d3392c2b2b46024eb2ed6d50ed7d242f8916801",
+      "writer_signature": "304402207b848b39463f006f21b723030ec1338d61ef161a12f22c3797afbca4d3a2137002207ae483c5b9bbd76bb9efad22a9be37c3d83e69d9773f00d4d0e7e47e075d3b6a",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":99,\"activity_name\":\"Invoke Tool\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s05-54131\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"api\":{\"request\":{\"uid\":\"1\"}},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"35ed9471dd4c0afb59be43ce144a8b39eee5b5694486bfd028d045a58be85cac\"},\"type_uid\":600300,\"uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000001\"},\"uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-att-000002\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000002\",\"version\":\"1.9.0\"},\"severity_id\":1,\"time\":\"2026-12-09T17:08:38.982Z\",\"tool\":{\"name\":\"get_compensation\",\"namespace\":null,\"uid\":\"1\"},\"type_uid\":600399,\"unmapped\":{\"aid.content\":{\"input_hash\":\"sha256:7e7b34a47a577cd922552807d54d2d74ab4e38b1ee754f0eee5021cd91598a3c\",\"output_hash\":\"sha256:7e7b34a47a577cd922552807d54d2d74ab4e38b1ee754f0eee5021cd91598a3c\"},\"aid.decision\":{\"steps\":[{\"action\":\"modified_extensions\",\"phase\":\"sequential\",\"plugin\":\"apl::tool::get_compensation::pre\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"bd818bc516244006\",\"trace_id\":\"4098c391b8224bc48734a2b97f456d02\"},\"aid.stream\":{\"emission_seq\":4,\"epoch\":1796836118364403000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":2}}}"
+    },
+    {
+      "entry_id": "59b8bbd9-effd-4ce6-beb1-f641bfc0329a",
+      "entry_type": "cpex.decision",
+      "agent_id": "unknown",
+      "content": {
+        "action": "Modified",
+        "action_id": 4,
+        "activity_id": 99,
+        "activity_name": "Invoke Tool",
+        "actor": {
+          "roles": [
+            "hr"
+          ],
+          "user": {
+            "groups": [
+              "hr"
+            ],
+            "uid": "98c62637-7bae-4b26-b97e-8069db306929"
+          }
+        },
+        "ai_agent": {
+          "conversation_uid": null,
+          "instance_uid": "s05-54131",
+          "parent_uid": null,
+          "turn": null,
+          "uid": null
+        },
+        "attestation_list": [
+          {
+            "authority_uid": "praxis-audit-demo",
+            "chain_uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3",
+            "prev_event": {
+              "fingerprint": {
+                "algorithm": "SHA-256",
+                "algorithm_id": 3,
+                "encoding": "Hex",
+                "encoding_id": 1,
+                "serialization": "JCS",
+                "serialization_id": 2,
+                "value": "71ab544a0be83e279d6403e48d3392c2b2b46024eb2ed6d50ed7d242f8916801"
+              },
+              "type_uid": 600399,
+              "uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000002"
+            },
+            "uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-att-000003"
+          }
+        ],
+        "category_uid": 6,
+        "class_uid": 6003,
+        "disposition": "Allowed",
+        "disposition_id": 1,
+        "metadata": {
+          "product": {
+            "name": "Praxis Policy Engine OCSF Audit",
+            "vendor_name": "Praxis"
+          },
+          "profiles": [
+            "ai_operation",
+            "security_control",
+            "record_integrity"
+          ],
+          "uid": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000003",
+          "version": "1.9.0"
+        },
+        "severity_id": 1,
+        "status_id": 1,
+        "time": "2026-12-09T17:08:38.987Z",
+        "type_uid": 600399,
+        "unmapped": {
+          "aid.content": {
+            "input_hash": "sha256:2899c43950b7b93a2c554ef18698717a0cb0bc801417ff931b0ce2532413a4bd",
+            "output_hash": "sha256:2899c43950b7b93a2c554ef18698717a0cb0bc801417ff931b0ce2532413a4bd"
+          },
+          "aid.decision": {
+            "steps": [
+              {
+                "action": "modified_extensions",
+                "phase": "sequential",
+                "plugin": "apl::tool::get_compensation::post"
+              }
+            ],
+            "verdict": "allow"
+          },
+          "aid.span": {
+            "parent_span_id": null,
+            "span_id": "e64e5027496e42b3",
+            "trace_id": "e5896d81586d4b188cd1fdfeaf38fdf5"
+          },
+          "aid.stream": {
+            "emission_seq": 5,
+            "epoch": 1796836118364403000,
+            "stream_id": "praxis-gw-1:decision",
+            "stream_seq": 3
+          }
+        }
+      },
+      "content_type": "application/ocsf+json",
+      "source_id": "cpex-audit-seam",
+      "correlation_id": "",
+      "entry_hash": "689cff472dfb6ac852044bc8c576d895d574cabe0965c1ffbc80d7393f73b921",
+      "previous_hash": "6f7ccc47e46857c9b9b64015efa5868da6957d032410d76b98e8e7b0485acc6a",
+      "chain_position": 27,
+      "written_ts": 1796836119459,
+      "idempotency_key": "ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000003",
+      "input_hash": "a33fa3f7dbd62eeb42b25469aba893e708a3187781b7e7054dc5a26e9dc9132a",
+      "writer_signature": "3046022100b7b91dfae04b3fce26b4e05da1ec052c9778696622cc0e08d48a61db0ca5639e022100b2dd228acf64c3de8f0390c7fe40c41d68de7844d57eb4f4b2fa6a88ab31ea1f",
+      "signer_key_reference": "praxis-audit-demo-1",
+      "attestation_report": "",
+      "hash_version": "ARE_LEDGER_ENTRY_HASH_V3",
+      "content_raw": "{\"action\":\"Modified\",\"action_id\":4,\"activity_id\":99,\"activity_name\":\"Invoke Tool\",\"actor\":{\"roles\":[\"hr\"],\"user\":{\"groups\":[\"hr\"],\"uid\":\"98c62637-7bae-4b26-b97e-8069db306929\"}},\"ai_agent\":{\"conversation_uid\":null,\"instance_uid\":\"s05-54131\",\"parent_uid\":null,\"turn\":null,\"uid\":null},\"attestation_list\":[{\"authority_uid\":\"praxis-audit-demo\",\"chain_uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3\",\"prev_event\":{\"fingerprint\":{\"algorithm\":\"SHA-256\",\"algorithm_id\":3,\"encoding\":\"Hex\",\"encoding_id\":1,\"serialization\":\"JCS\",\"serialization_id\":2,\"value\":\"71ab544a0be83e279d6403e48d3392c2b2b46024eb2ed6d50ed7d242f8916801\"},\"type_uid\":600399,\"uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000002\"},\"uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-att-000003\"}],\"category_uid\":6,\"class_uid\":6003,\"disposition\":\"Allowed\",\"disposition_id\":1,\"metadata\":{\"product\":{\"name\":\"Praxis Policy Engine OCSF Audit\",\"vendor_name\":\"Praxis\"},\"profiles\":[\"ai_operation\",\"security_control\",\"record_integrity\"],\"uid\":\"ocsf-chain-ocsf-audit-43350fade03343afbbfa4b44a86280f3-000003\",\"version\":\"1.9.0\"},\"severity_id\":1,\"status_id\":1,\"time\":\"2026-12-09T17:08:38.987Z\",\"type_uid\":600399,\"unmapped\":{\"aid.content\":{\"input_hash\":\"sha256:2899c43950b7b93a2c554ef18698717a0cb0bc801417ff931b0ce2532413a4bd\",\"output_hash\":\"sha256:2899c43950b7b93a2c554ef18698717a0cb0bc801417ff931b0ce2532413a4bd\"},\"aid.decision\":{\"steps\":[{\"action\":\"modified_extensions\",\"phase\":\"sequential\",\"plugin\":\"apl::tool::get_compensation::post\"}],\"verdict\":\"allow\"},\"aid.span\":{\"parent_span_id\":null,\"span_id\":\"e64e5027496e42b3\",\"trace_id\":\"e5896d81586d4b188cd1fdfeaf38fdf5\"},\"aid.stream\":{\"emission_seq\":5,\"epoch\":1796836118364403000,\"stream_id\":\"praxis-gw-1:decision\",\"stream_seq\":3}}}"
+    }
+  ]
+}

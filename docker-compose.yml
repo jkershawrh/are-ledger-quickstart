@@ -1,0 +1,73 @@
+# Minimal ledger stack for the consumer quickstart: PostgreSQL, the ledger
+# service, and the REST gateway that the four scripts talk to. No Praxis, no
+# Keycloak, no MCP servers — those belong to the producing side, which lives
+# in the ledger repository (see README, "Provenance").
+#
+# Both application images are published by the ledger repository:
+#   ${LEDGER_IMAGE}   ghcr.io/jkershawrh/are-immutable-ledger
+#   ${GATEWAY_IMAGE}  ghcr.io/jkershawrh/are-ledger-gateway
+# Pin the same tag for both. See .env.example.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ledger
+      POSTGRES_PASSWORD: ledger
+      POSTGRES_DB: ledger
+    volumes:
+      # Vendored schema (see README, "Provenance"). initdb runs these in
+      # lexical order; 009 creates the restricted `ledger_app` role the
+      # ledger service connects as, so it cannot UPDATE or DELETE entries.
+      - ./schema/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+      - ./schema/002_correlation_id_text.sql:/docker-entrypoint-initdb.d/002_correlation_id_text.sql:ro
+      - ./schema/003_hash_index.sql:/docker-entrypoint-initdb.d/003_hash_index.sql:ro
+      - ./schema/004_input_hash.sql:/docker-entrypoint-initdb.d/004_input_hash.sql:ro
+      - ./schema/005_writer_signature.sql:/docker-entrypoint-initdb.d/005_writer_signature.sql:ro
+      - ./schema/006_proof_envelope_v3.sql:/docker-entrypoint-initdb.d/006_proof_envelope_v3.sql:ro
+      - ./schema/007_widen_entry_type.sql:/docker-entrypoint-initdb.d/007_widen_entry_type.sql:ro
+      - ./schema/008_widen_columns.sql:/docker-entrypoint-initdb.d/008_widen_columns.sql:ro
+      - ./schema/009_permissions.sql:/docker-entrypoint-initdb.d/009_permissions.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ledger"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  ledger:
+    image: ${LEDGER_IMAGE:-ghcr.io/jkershawrh/are-immutable-ledger:0.3.0}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ARE_LEDGER_DB_CONNECTION_STRING: "host=postgres port=5432 user=ledger_app password=ledger_app dbname=ledger sslmode=disable"
+      ARE_LEDGER_GRPC_PORT: "19092"
+      ARE_LEDGER_HEALTH_PORT: "8080"
+      ARE_LEDGER_METRICS_PORT: "8083"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/readyz || exit 1"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  gateway:
+    image: ${GATEWAY_IMAGE:-ghcr.io/jkershawrh/are-ledger-gateway:0.3.0}
+    depends_on:
+      ledger:
+        condition: service_healthy
+    environment:
+      LEDGER_ENDPOINT: "ledger:19092"
+      GATEWAY_HOST: "0.0.0.0"
+      GATEWAY_PORT: "28099"
+      # Local quickstart only. Set GATEWAY_API_TOKEN and unset this for
+      # anything that is not a laptop.
+      GATEWAY_ALLOW_UNAUTHENTICATED: "${GATEWAY_ALLOW_UNAUTHENTICATED:-true}"
+      GATEWAY_API_TOKEN: "${GATEWAY_API_TOKEN:-}"
+    ports:
+      - "${GATEWAY_BIND:-127.0.0.1}:${LEDGER_HTTP_PORT:-18079}:28099"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:28099/healthz', timeout=3).status == 200 else 1)"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 5s

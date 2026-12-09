@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    # The verifier is the product: it must work with nothing installed, on
+    # every Python the README claims. Matrices cover the floor (3.9) and the
+    # current runtimes.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Offline verification suite
+        run: python -m unittest discover -s tests -v
+      - name: Every script compiles
+        run: python -m compileall -q .
+      - name: Verify the bundled real export
+        run: python ledger_verify.py fixtures/praxis-evidence.json
+      - name: No third-party imports
+        run: |
+          if grep -rnE '^\s*(import|from)\s+(grpc|google|requests|yaml|boto)' --include='*.py' .; then
+            echo "the consumer scripts must be standard library only" >&2
+            exit 1
+          fi
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compose file is valid
+        run: docker compose config --quiet

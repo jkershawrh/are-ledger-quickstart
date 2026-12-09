@@ -1,0 +1,7 @@
+.env
+evidence.json
+case.json
+q4.json
+__pycache__/
+*.pyc
+.DS_Store
