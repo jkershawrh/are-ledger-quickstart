@@ -313,7 +313,7 @@ exactly what you are trusting:
 
 | Path | Where it comes from |
 |---|---|
-| `_common.py`, `ledger_*.py` | `examples/consumers/` in [are-immutable-ledger](https://github.com/jkershawrh/are-immutable-ledger) |
+| `_common.py`, `ledger_*.py` | `examples/consumers/` in [are-immutable-ledger](https://github.com/jkershawrh/are-immutable-ledger), unchanged except `_common.DEFAULT_ENDPOINT`, which points at this stack's port 18079 instead of the demo's 18099 |
 | `seed_demo.py` | This repository (sample data only) |
 | `schema/001..008` | `migrations/` in are-immutable-ledger |
 | `schema/009_permissions.sql` | `demo/postgres-init/03-permissions.sql` — the restricted `ledger_app` role |
