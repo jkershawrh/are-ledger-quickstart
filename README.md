@@ -101,7 +101,8 @@ The gateway must be 0.3.1 or later: earlier builds leave `idempotency_key` out
 of `/api/entries`, and the entry hash commits to that field, so exports from
 them cannot be verified offline. `seed_demo.py` checks this and stops with an
 explanation rather than letting you export unverifiable evidence (see
-**Provenance**).
+**Provenance**). The ledger image stays at 0.3.0 for the same reason the
+release notes say: 0.3.1 is an API-layer release.
 
 Prefer compose directly (both images already present)?
 
@@ -326,13 +327,17 @@ and 010 backfills chain-tip anchors for entries that predate them. A fresh
 schema starts bytea and empty, so the `ledger_app` role can run at init time
 as `009_permissions.sql`.
 
-Both images are published from the same tag by the ledger repository's
-release workflow. The gateway must be **0.3.1 or later**: earlier builds omit
-`idempotency_key` from `/api/entries`, and since the entry hash commits to that
-field, bundles exported through them cannot be verified offline. `start.sh`
-falls back to building the gateway from the ledger repository when the tag is
-not published yet, and `seed_demo.py` stops with an explanation if it finds an
-older gateway.
+Both images are published by the ledger repository's release workflow. The
+gateway must be **0.3.1 or later**: earlier builds omit `idempotency_key` from
+`/api/entries`, and since the entry hash commits to that field, bundles
+exported through them cannot be verified offline. `seed_demo.py` stops with an
+explanation if it finds an older gateway, and `start.sh` falls back to building
+one from the ledger repository when the image is not published yet.
+
+The ledger image stays at **0.3.0**. v0.3.1 changed `api/`, `demo/` and the
+docs — not `src/` — so the published 0.3.0 ledger binary is the same service
+build; the version bump is about the gateway it now ships with. Bump
+`LEDGER_IMAGE` when a release changes the service itself.
 
 To pin a gateway you built yourself:
 

@@ -6,7 +6,7 @@
 # Both application images are published by the ledger repository:
 #   ${LEDGER_IMAGE}   ghcr.io/jkershawrh/are-immutable-ledger
 #   ${GATEWAY_IMAGE}  ghcr.io/jkershawrh/are-ledger-gateway
-# Pin the same tag for both. See .env.example.
+# The gateway must be 0.3.1 or later (see README). See .env.example.
 
 services:
   postgres:
@@ -35,7 +35,7 @@ services:
       retries: 15
 
   ledger:
-    image: ${LEDGER_IMAGE:-ghcr.io/jkershawrh/are-immutable-ledger:0.3.1}
+    image: ${LEDGER_IMAGE:-ghcr.io/jkershawrh/are-immutable-ledger:0.3.0}
     depends_on:
       postgres:
         condition: service_healthy
