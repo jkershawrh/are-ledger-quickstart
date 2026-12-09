@@ -5,9 +5,10 @@ sample agent decisions, export them as evidence, and verify that evidence on a
 machine that cannot reach the ledger.
 
 The ledger itself — append-only storage, the hash chain, the proof layer — is
-[are-immutable-ledger](https://github.com/jkershawrh/are-immutable-ledger).
-This repository is only the **read side**: the consumer tooling and the sample
-data to try it on.
+[are-immutable-ledger](https://github.com/jkershawrh/are-immutable-ledger):
+Apache-2.0, open source, runs in your own infrastructure, no account and no
+vendor in the trust path. This repository is only the **read side**: the
+consumer tooling and the sample data to try it on.
 
 ```text
 agent / gateway / CI / database audit
@@ -101,8 +102,7 @@ The gateway must be 0.3.1 or later: earlier builds leave `idempotency_key` out
 of `/api/entries`, and the entry hash commits to that field, so exports from
 them cannot be verified offline. `seed_demo.py` checks this and stops with an
 explanation rather than letting you export unverifiable evidence (see
-**Provenance**). The ledger image stays at 0.3.0 for the same reason the
-release notes say: 0.3.1 is an API-layer release.
+**Provenance**).
 
 Prefer compose directly (both images already present)?
 
@@ -183,14 +183,14 @@ verifier that cannot check something fails; it does not pass quietly.
 Correlation (multiple)
   6 entries, 3 source(s), 3 entry type(s)
   sources   ci-pipeline, postgres-audit, praxis-gateway
-  window    2026-12-09 17:23:58.074 .. 2026-12-09 17:23:58.113
+  window    2026-12-09 18:20:56.614 .. 2026-12-09 18:20:56.752
 
-  2026-12-09 17:23:58.074  praxis-gateway           agent.decision               action=Allowed tool=hr.read_compensation
-  2026-12-09 17:23:58.093  praxis-gateway           agent.decision               action=Denied tool=hr.read_ssn
-  2026-12-09 17:23:58.098  postgres-audit           db.access                    action=Read
-  2026-12-09 17:23:58.103  praxis-gateway           agent.decision               action=Modified tool=hr.read_ssn
-  2026-12-09 17:23:58.108  ci-pipeline              deploy.change                status=succeeded
-  2026-12-09 17:23:58.113  praxis-gateway           agent.decision               action=Allowed tool=hr.list_team
+  2026-12-09 18:20:56.614  praxis-gateway           agent.decision               action=Allowed tool=hr.read_compensation
+  2026-12-09 18:20:56.725  praxis-gateway           agent.decision               action=Denied tool=hr.read_ssn
+  2026-12-09 18:20:56.731  postgres-audit           db.access                    action=Read
+  2026-12-09 18:20:56.742  praxis-gateway           agent.decision               action=Modified tool=hr.read_ssn
+  2026-12-09 18:20:56.747  ci-pipeline              deploy.change                status=succeeded
+  2026-12-09 18:20:56.752  praxis-gateway           agent.decision               action=Allowed tool=hr.list_team
 
   Cross-system links (same correlation id, different source_id):
     inc-2026-1209-7f3a: 4 entries
@@ -318,8 +318,13 @@ exactly what you are trusting:
 | `schema/001..008` | `migrations/` in are-immutable-ledger |
 | `schema/009_permissions.sql` | `demo/postgres-init/03-permissions.sql` — the restricted `ledger_app` role |
 | `fixtures/praxis-evidence.json` | A real export from the `demo/praxis-audit` run (27 records) |
-| `LEDGER_IMAGE` | `ghcr.io/jkershawrh/are-immutable-ledger` |
-| `GATEWAY_IMAGE` | `ghcr.io/jkershawrh/are-ledger-gateway` — built from `api/Dockerfile` by the ledger repository's release workflow |
+| `LEDGER_IMAGE` | `ghcr.io/jkershawrh/are-immutable-ledger:0.3.1` — built from the repository's `Dockerfile` at tag `v0.3.1` |
+| `GATEWAY_IMAGE` | `ghcr.io/jkershawrh/are-ledger-gateway:0.3.1` — built from `api/Dockerfile` at the same tag |
+
+Both are multi-arch indexes (`linux/amd64`, `linux/arm64`) published by the
+ledger repository's release workflow, labelled with
+`org.opencontainers.image.{source,version,revision}`; you can check them with
+`docker buildx imagetools inspect` before trusting the pins.
 
 Migrations 009 and 010 are not vendored because they are no-ops on a database
 this stack creates: 009 only converts a legacy hex `writer_signature` column,
@@ -327,17 +332,19 @@ and 010 backfills chain-tip anchors for entries that predate them. A fresh
 schema starts bytea and empty, so the `ledger_app` role can run at init time
 as `009_permissions.sql`.
 
-Both images are published by the ledger repository's release workflow. The
-gateway must be **0.3.1 or later**: earlier builds omit `idempotency_key` from
-`/api/entries`, and since the entry hash commits to that field, bundles
-exported through them cannot be verified offline. `seed_demo.py` stops with an
-explanation if it finds an older gateway, and `start.sh` falls back to building
-one from the ledger repository when the image is not published yet.
+Both images are published by the ledger repository's release workflow at the
+same tag, for `linux/amd64` and `linux/arm64`, so the same `docker compose up`
+works on a laptop and on a server. The gateway must be **0.3.1 or later**:
+earlier builds omit `idempotency_key` from `/api/entries`, and since the entry
+hash commits to that field, bundles exported through them cannot be verified
+offline. `seed_demo.py` stops with an explanation if it finds an older gateway,
+and `start.sh` falls back to building one from the ledger repository when the
+image is not published yet.
 
-The ledger image stays at **0.3.0**. v0.3.1 changed `api/`, `demo/` and the
-docs — not `src/` — so the published 0.3.0 ledger binary is the same service
-build; the version bump is about the gateway it now ships with. Bump
-`LEDGER_IMAGE` when a release changes the service itself.
+v0.3.1 changed `api/`, `demo/` and the docs but not `src/`, so the ledger
+service binary at 0.3.1 is the same code as 0.3.0. The tag matters anyway: it
+is the release that ships the gateway fix above, and pinning both images to one
+version is what makes the provenance table above a single line to check.
 
 To pin a gateway you built yourself:
 

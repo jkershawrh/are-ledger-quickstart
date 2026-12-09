@@ -35,7 +35,7 @@ services:
       retries: 15
 
   ledger:
-    image: ${LEDGER_IMAGE:-ghcr.io/jkershawrh/are-immutable-ledger:0.3.0}
+    image: ${LEDGER_IMAGE:-ghcr.io/jkershawrh/are-immutable-ledger:0.3.1}
     depends_on:
       postgres:
         condition: service_healthy

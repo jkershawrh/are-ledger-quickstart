@@ -7,7 +7,7 @@
 # builds it from the ledger repository at that tag — that is the "pointed at
 # the repo" path, and it needs only git and the container engine.
 #
-#   ./start.sh                      # ledger 0.3.0, gateway 0.3.1
+#   ./start.sh                      # ledger 0.3.1, gateway 0.3.1
 #   LEDGER_TAG=0.4.0 ./start.sh     # another release
 #   GATEWAY_IMAGE=my/gateway:dev ./start.sh   # an image you built yourself
 #   LEDGER_SOURCE_DIR=../are-immutable-ledger ./start.sh   # a local checkout
@@ -15,10 +15,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-# The ledger image is the storage service. 0.3.1 changed only the API layer
-# and demo, not src/, so the published 0.3.0 ledger binary is the same build;
-# pin 0.3.1 here once that image is published under the same tag.
-LEDGER_TAG=${LEDGER_TAG:-0.3.0}
+# The ledger image is the storage service. Both images come from the same
+# release, so this tag and GATEWAY_REF move together.
+LEDGER_TAG=${LEDGER_TAG:-0.3.1}
 LEDGER_REPO=${LEDGER_REPO:-https://github.com/jkershawrh/are-immutable-ledger.git}
 LEDGER_IMAGE=${LEDGER_IMAGE:-ghcr.io/jkershawrh/are-immutable-ledger:$LEDGER_TAG}
 # The gateway must return every field the entry hash commits to. Releases
