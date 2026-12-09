@@ -195,7 +195,7 @@ Correlation (multiple)
     inc-2026-1209-7f3a: 4 entries
 ```
 
-One id, three producers, four steps: an allow, a deny, the database read the
+One id, two producers, four steps: an allow, a deny, the database read the
 allow authorised, and a redaction on the way out. That is the shape to aim
 for. When a producer does not stamp a correlation id, the ledger cannot invent
 one — the last entry in the sample deliberately has none.
