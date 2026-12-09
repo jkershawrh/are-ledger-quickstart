@@ -320,13 +320,19 @@ exactly what you are trusting:
 | `LEDGER_IMAGE` | `ghcr.io/jkershawrh/are-immutable-ledger` |
 | `GATEWAY_IMAGE` | `ghcr.io/jkershawrh/are-ledger-gateway` — built from `api/Dockerfile` by the ledger repository's release workflow |
 
-The two images are versioned separately: the ledger image is the storage
-release, the gateway image is the API release. The gateway must be **0.3.1 or
-later** — earlier builds omit `idempotency_key` from `/api/entries`, and since
-the entry hash commits to that field, bundles exported through them cannot be
-verified offline. `start.sh` falls back to the ledger repository's `main`
-branch when that tag is not published yet, and `seed_demo.py` warns loudly if
-it finds an older gateway.
+Migrations 009 and 010 are not vendored because they are no-ops on a database
+this stack creates: 009 only converts a legacy hex `writer_signature` column,
+and 010 backfills chain-tip anchors for entries that predate them. A fresh
+schema starts bytea and empty, so the `ledger_app` role can run at init time
+as `009_permissions.sql`.
+
+Both images are published from the same tag by the ledger repository's
+release workflow. The gateway must be **0.3.1 or later**: earlier builds omit
+`idempotency_key` from `/api/entries`, and since the entry hash commits to that
+field, bundles exported through them cannot be verified offline. `start.sh`
+falls back to building the gateway from the ledger repository when the tag is
+not published yet, and `seed_demo.py` stops with an explanation if it finds an
+older gateway.
 
 To pin a gateway you built yourself:
 

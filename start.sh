@@ -7,7 +7,7 @@
 # builds it from the ledger repository at that tag — that is the "pointed at
 # the repo" path, and it needs only git and the container engine.
 #
-#   ./start.sh                      # tag 0.3.0
+#   ./start.sh                      # tag 0.3.1
 #   LEDGER_TAG=0.4.0 ./start.sh     # another release
 #   GATEWAY_IMAGE=my/gateway:dev ./start.sh   # an image you built yourself
 #   LEDGER_SOURCE_DIR=../are-immutable-ledger ./start.sh   # a local checkout
@@ -15,13 +15,13 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-LEDGER_TAG=${LEDGER_TAG:-0.3.0}
+LEDGER_TAG=${LEDGER_TAG:-0.3.1}
 LEDGER_REPO=${LEDGER_REPO:-https://github.com/jkershawrh/are-immutable-ledger.git}
 LEDGER_IMAGE=${LEDGER_IMAGE:-ghcr.io/jkershawrh/are-immutable-ledger:$LEDGER_TAG}
 # The gateway must return every field the entry hash commits to. Releases
 # before 0.3.1 drop idempotency_key from /api/entries, which makes offline
-# verification impossible, so the quickstart asks for the first release that
-# includes the fix and falls back to a branch while that tag does not exist.
+# verification impossible, so the default asks for the first release that
+# includes the fix. Override GATEWAY_REF only if you know why.
 GATEWAY_REF=${GATEWAY_REF:-0.3.1}
 GATEWAY_IMAGE=${GATEWAY_IMAGE:-ghcr.io/jkershawrh/are-ledger-gateway:$GATEWAY_REF}
 HTTP_PORT=${LEDGER_HTTP_PORT:-18079}
