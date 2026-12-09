@@ -323,8 +323,9 @@ exactly what you are trusting:
 
 Both are multi-arch indexes (`linux/amd64`, `linux/arm64`) published by the
 ledger repository's release workflow, labelled with
-`org.opencontainers.image.{source,version,revision}`; you can check them with
-`docker buildx imagetools inspect` before trusting the pins.
+`org.opencontainers.image.{source,version,revision}`. Inspect them with
+`podman manifest inspect` or `docker buildx imagetools inspect` before trusting
+the pins.
 
 Migrations 009 and 010 are not vendored because they are no-ops on a database
 this stack creates: 009 only converts a legacy hex `writer_signature` column,
