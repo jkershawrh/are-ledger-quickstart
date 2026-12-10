@@ -19,7 +19,7 @@ consumer tooling and the sample data to try it on.
 agent / gateway / CI / database audit
               │  writes an entry
               ▼
-      ledger (hash-chained, signed)
+      ledger (hash-chained, tamper-evident)
               │  /api/entries
               ▼
    ledger_export.py ──► evidence.json ──► ledger_verify.py   (offline)
@@ -119,8 +119,8 @@ export LEDGER=http://127.0.0.1:18079
 
 Only the gateway is published, on loopback. Port in use? Set `LEDGER_HTTP_PORT`
 in `.env` or the environment (the default 18079 stays clear of the ledger
-demo's 18099). The database role the ledger connects with can only INSERT and
-SELECT; the service verifies that at startup.
+demo's 18099). The database role the ledger connects with can insert and read
+entries but cannot update or delete them; the service verifies that at startup.
 
 ### 2. Write the sample
 
@@ -294,6 +294,13 @@ verifiable once the live store is gone).
 
 ## Honest limits
 
+- **Tamper-evident, not tamper-proof.** An edited or truncated bundle fails
+  verification, but someone with database or volume access can rewrite history
+  before you export, and the result verifies clean. The guarantee is real only
+  relative to a copy of the chain tip you hold somewhere the ledger's
+  administrators do not control. That, and the rest of the trust boundary, is
+  spelled out in the
+  [OpenShift quickstart's security section](https://github.com/rh-ai-quickstart/agent-audit-trail#security-considerations).
 - **Windowed exports are windowed.** `--from-ts/--to-ts` records the tip
   *within the window*; deleting newer entries later is invisible to that
   bundle. Export unbounded, or re-verify against live `/api/verify`, when
@@ -332,15 +339,15 @@ ledger repository's release workflow, labelled with
 `podman manifest inspect` or `docker buildx imagetools inspect` before trusting
 the pins.
 
-Migrations 009 and 010 are not vendored because they are no-ops on a database
-this stack creates: 009 only converts a legacy hex `writer_signature` column,
-and 010 backfills chain-tip anchors for entries that predate them. A fresh
-schema starts bytea and empty, so the `ledger_app` role can run at init time
-as `009_permissions.sql`.
+Upstream migrations 009 and 010 are not vendored, because they are no-ops on a
+database this stack creates: 009 only converts a legacy hex `writer_signature`
+column, and 010 backfills chain-tip anchors for entries that predate them. A
+fresh schema starts as `bytea` with empty tips, so the role file can run at init
+time. (`schema/009_permissions.sql` here is the demo's role bootstrap, not
+upstream migration 009.)
 
-Both images are published by the ledger repository's release workflow at the
-same tag, for `linux/amd64` and `linux/arm64`, so the same `docker compose up`
-works on a laptop and on a server. The gateway must be **0.3.1 or later**:
+The tag is the same for both images, so the same `docker compose up` works on a
+laptop and on a server. The gateway must be **0.3.1 or later**:
 earlier builds omit `idempotency_key` from `/api/entries`, and since the entry
 hash commits to that field, bundles exported through them cannot be verified
 offline. `seed_demo.py` stops with an explanation if it finds an older gateway,
