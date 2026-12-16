@@ -1,0 +1,53 @@
+# Benchmark rubric — the one operation with a cost that matters
+#
+# Stage 4 of tests/validation_matrix.yaml. There is no model here and no
+# throughput claim, so this file has exactly one benchmark: verifying an
+# exported bundle, offline, on a host that may be an auditor's laptop.
+#
+# Rules:
+#   - A budget is only valid if a test asserts it. The test is named below.
+#   - A number that is not asserted anywhere belongs in tests/claim_registry.yaml
+#     and is hedged in the README, or it does not belong in the README.
+#   - run_mode "compose" numbers are recorded in the claim registry with the
+#     date and the machine, never asserted in CI: CI has no container engine.
+
+benchmark_rubric:
+  version: "1.0"
+  description: "Offline bundle verification — the read side's only hot path"
+
+  verification_policy:
+    verified_means: "Measured on this repository's fixture by the named test, on the machine named in the claim registry"
+    public_claim_rules:
+      - "Do not publish a latency or size figure that tests/claim_registry.yaml does not carry"
+      - "The verifier's exit code is the correctness gate; timing never upgrades a failure to a pass"
+      - "Images are pulled from a registry on a first run: report that, do not report a warmed-cache number as if it were the first run"
+
+  run_modes:
+    offline:
+      description: "Standard-library verification of a shipped bundle. No server, no network, no container."
+      requires: ["python3"]
+      in_ci: true
+    compose:
+      description: "The live stack: pull, up, seed, export, verify, trace, tamper. Human-run, not asserted."
+      requires: ["docker or podman with compose"]
+      in_ci: false
+
+  benchmarks:
+    verify_27_entry_bundle:
+      description: "Full offline verification of fixtures/praxis-evidence.json (27 entries, one chain): hash, links, sequence, tip"
+      data: "fixtures/praxis-evidence.json"
+      run_mode: offline
+      measured_field: "wall time of verify_bundle() around the fixture"
+      max_median_ms: 50
+      max_per_entry_ms: 5
+      required_fields: ["ok", "entry_count"]
+      asserted_by: "tests/benchmarks/test_verify_budget.py"
+      notes: "The budget is two orders of magnitude above the measured value on purpose. It is there to catch a quadratic rewrite or an accidental network call, not to police milliseconds. Process start is not part of the budget: it is recorded separately in the claim registry, because an auditor notices a 100 ms command, not a 0.3 ms function."
+
+  not_benchmarked:
+    - id: full-demo-run
+      why: "Dominated by the first image pull, which depends on the registry and the network, not on this code. Measured once and recorded in tests/claim_registry.yaml with its date; never asserted."
+    - id: siem-tail-throughput
+      why: "At-least-once delivery into a downstream pipeline, whose rate is the pipeline's limit. Claiming a number here would measure the laptop's network stack and say nothing about the ledger."
+    - id: export-throughput
+      why: "Bounded by the ledger's pagination and PostgreSQL, neither of which this repository owns. The honest test is correctness of the bundle (stage 0), not pages per second."

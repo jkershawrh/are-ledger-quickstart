@@ -41,15 +41,14 @@ else
 fi
 
 # ── compose provider ────────────────────────────────────────────────
-if $ENGINE compose version >/dev/null 2>&1; then
-    COMPOSE=("$ENGINE" compose)
-elif command -v podman-compose >/dev/null 2>&1; then
-    COMPOSE=(podman-compose)
-elif python3 -c 'import podman_compose' >/dev/null 2>&1; then
-    COMPOSE=(python3 -m podman_compose)
-else
-    die "need a compose provider (docker compose, podman-compose, or python3 -m podman_compose)"
+# One resolver, shared with demo.sh and the Makefile: the command that brings
+# the stack up has to be the command that takes it down, or teardown leaves
+# containers behind.
+if ! compose_line=$(./compose.sh); then
+    die "need a compose provider (see the list above)"
 fi
+read -r -a COMPOSE <<< "$compose_line"
+info "compose provider: $compose_line"
 
 image_present() { $ENGINE image exists "$1" >/dev/null 2>&1; }
 

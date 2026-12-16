@@ -39,10 +39,48 @@ jobs:
         run: python ledger_verify.py fixtures/praxis-evidence.json
       - name: No third-party imports
         run: |
-          if grep -rnE '^\s*(import|from)\s+(grpc|google|requests|yaml|boto)' --include='*.py' .; then
+          if grep -rnE '^\s*(import|from)\s+(grpc|google|requests|yaml|boto|numpy|pandas)' --include='*.py' .; then
             echo "the consumer scripts must be standard library only" >&2
             exit 1
           fi
+
+  gates:
+    # Stage 1 and stages 4-5: the stack definition, the one budgeted operation,
+    # and the README's shape. One interpreter is enough — none of these depend
+    # on the Python version, and `offline` already covers the matrix.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Stack definition (stage 1)
+        run: python -m unittest discover -s tests -p 'test_stack_definition.py' -v
+      - name: Verifier time budget (stage 4)
+        run: python -m unittest discover -s tests/benchmarks -v
+      - name: Publication gates (stage 5)
+        run: python -m unittest discover -s tests/publication -v
+      - name: Every published claim has evidence or a reason
+        run: python -m unittest discover -s tests -p 'test_claim_registry.py' -v
+      - name: Shell scripts parse
+        run: |
+          for script in demo.sh start.sh compose.sh; do
+            bash -n "$script"
+          done
+      - name: Compose provider resolves
+        run: ./compose.sh
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install ruff
+        run: python -m pip install --quiet ruff
+      - name: ruff (same selection as `make lint`)
+        run: python -m ruff check . --select F401,F841 --line-length 100
 
   compose:
     runs-on: ubuntu-latest

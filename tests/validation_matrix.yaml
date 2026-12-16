@@ -1,0 +1,188 @@
+# Validation Matrix — CDD → TDD → EDD
+#
+# Write the test RED, then make it GREEN. Each stage gates the next.
+# `make test-all` runs stages 0, 1, 4 and 5; stage 3 needs a container engine
+# and is run with `make test-integration` (see CONTRIBUTING.md).
+#
+# Every criterion below names the assertion that enforces it. A criterion with
+# no assertion is a wish, so there are none.
+
+stages:
+
+  stage_0_contracts:
+    description: "The verifier contract: hash, chain links, sequence, tip, exit codes"
+    command: "make test-contracts"
+    threshold: 100
+    criteria:
+      hash_port_matches_the_writer:
+        description: "canonical_entry_hash equals entry_hash for every entry in the shipped export"
+        test: "tests/test_offline_verify.py::test_canonical_hash_matches_the_recorded_hash_for_every_entry"
+        required: true
+      shipped_export_verifies:
+        description: "The 27-record fixture verifies: every chain valid, export complete"
+        test: "tests/test_offline_verify.py::test_fixture_verifies"
+        required: true
+      edited_field_is_caught_at_its_position:
+        description: "An edited content field reports a hash mismatch on that chain position"
+        test: "tests/test_offline_verify.py::test_edited_content_fails_at_the_edited_position"
+        required: true
+      omitted_projection_field_is_refused:
+        description: "Dropping idempotency_key from the projection fails, because the hash covers it"
+        test: "tests/test_offline_verify.py::test_edited_idempotency_key_is_covered_by_the_hash"
+        required: true
+      truncation_trips_the_recorded_tip:
+        description: "Deleting the newest entry fails on the recorded chain tip, not on a missing link"
+        test: "tests/test_offline_verify.py::test_deleting_the_newest_entry_trips_the_recorded_tip"
+        required: true
+      unverifiable_bundle_refuses_instead_of_passing:
+        description: "A bundle with no content_raw fails rather than guessing"
+        test: "tests/test_offline_verify.py::test_missing_content_raw_refuses_instead_of_guessing"
+        required: true
+      exit_codes_are_0_1_2:
+        description: "0 verified, 1 failed, 2 unusable — the CI contract"
+        test: "tests/test_offline_verify.py::test_exit_codes"
+        required: true
+      claims_have_evidence:
+        description: "Every verified claim names a date and an artifact that exists"
+        test: "tests/test_claim_registry.py"
+        required: true
+
+  stage_1_infrastructure:
+    description: "The stack definition is consistent, so compose up cannot run something else"
+    command: "make test-infra"
+    threshold: 100
+    criteria:
+      compose_renders:
+        description: "docker/podman compose config parses the file"
+        test: "make test-infra (compose config --quiet)"
+        required: true
+      both_images_pinned_to_one_release:
+        description: "docker-compose.yml and .env.example agree, and no tag floats"
+        test: "tests/test_stack_definition.py::test_images_are_pinned_to_one_release"
+        required: true
+      every_schema_file_is_mounted_in_order:
+        description: "A migration that is not mounted is a migration that never runs"
+        test: "tests/test_stack_definition.py::test_every_schema_file_is_mounted"
+        required: true
+      gateway_is_loopback_only_by_default:
+        description: "The unauthenticated gateway binds 127.0.0.1, never 0.0.0.0"
+        test: "tests/test_stack_definition.py::test_gateway_binds_loopback_by_default"
+        required: true
+      port_defaults_agree:
+        description: "compose, .env.example, start.sh and _common.py name the same port"
+        test: "tests/test_stack_definition.py::test_port_defaults_agree"
+        required: true
+      no_credentials_committed:
+        description: "No token or key material in tracked files"
+        test: "tests/test_stack_definition.py::test_no_credentials_committed"
+        required: true
+
+  stage_2_unit:
+    description: "Folded into stage 0 — see CONTRIBUTING.md, deviations"
+    command: "make test-contracts"
+    threshold: 100
+    criteria:
+      folded:
+        description: "The unit under test is the hash port and the chain walk; the honest fixture for both is a real exported bundle, not a mock"
+        test: "tests/test_offline_verify.py"
+        required: true
+
+  stage_3_integration:
+    description: "The README's numbered run, executed against a live stack"
+    command: "make test-integration"
+    in_ci: false
+    threshold: 100
+    criteria:
+      stack_reaches_healthy:
+        description: "start.sh brings postgres, ledger and gateway up and /healthz answers"
+        test: "start.sh exit code"
+        required: true
+      seed_writes_six_entries:
+        description: "seed_demo.py writes six entries across three sources and is idempotent"
+        test: "seed_demo.py exit code + summary line"
+        required: true
+      export_then_verify_is_green:
+        description: "ledger_export.py then ledger_verify.py exits 0"
+        test: "ledger_verify.py exit code"
+        required: true
+      edited_bundle_is_red:
+        description: "One edited byte exits 1"
+        test: "demo.sh step 6"
+        required: true
+      truncated_bundle_is_red:
+        description: "Newest entry removed exits 1 on the recorded tip"
+        test: "demo.sh step 6"
+        required: true
+      teardown_removes_the_volume:
+        description: "demo.sh --down removes containers and data"
+        test: "demo.sh --down exit code"
+        required: true
+
+  stage_4_benchmarks:
+    description: "The one operation with a defensible ceiling — offline verification"
+    command: "make test-benchmarks"
+    threshold: 100
+    criteria:
+      fixture_verify_under_budget:
+        description: "Median verify_bundle over the 27-entry fixture under 50 ms"
+        test: "tests/benchmarks/test_verify_budget.py::test_median_verification_under_budget"
+        required: true
+      per_entry_cost_under_budget:
+        description: "Under 5 ms per entry, so the budget does not silently become per-bundle luck"
+        test: "tests/benchmarks/test_verify_budget.py::test_cost_per_entry_under_budget"
+        required: true
+    governed_by: "tests/benchmark_rubric.yaml"
+
+  stage_5_publication:
+    description: "README passes the factory publication gates with zero exceptions"
+    command: "make test-publication"
+    threshold: 100
+    criteria:
+      title_format:
+        description: "H1 is the first heading, ≤ 64 chars, starts with an action verb"
+        test: "tests/publication/test_readme.py::TestTitleAndDescription"
+        required: true
+      short_description:
+        description: "Short description ≤ 160 chars"
+        test: "tests/publication/test_readme.py::test_short_description_under_160_chars"
+        required: true
+      thirteen_required_sections:
+        description: "All required sections present, in order, and none an empty stub"
+        test: "tests/publication/test_readme.py::TestRequiredSections"
+        required: true
+      tags_block:
+        description: "Tags as bold-key bullets with the five required keys"
+        test: "tests/publication/test_readme.py::TestTags"
+        required: true
+      industry_tag_approved:
+        description: "Industry from the approved list"
+        test: "tests/publication/test_readme.py::test_industry_is_approved"
+        required: true
+      architecture_diagram:
+        description: "A diagram in docs/images/ referenced with descriptive alt text"
+        test: "tests/publication/test_readme.py::TestArchitectureDiagram"
+        required: true
+      internal_links_resolve:
+        description: "Every relative link and every Table of Contents anchor resolves"
+        test: "tests/publication/test_readme.py::TestLinks"
+        required: true
+      ledger_dependency_named:
+        description: "README links are-immutable-ledger and Deploy names it"
+        test: "tests/publication/test_readme.py::test_deploy_section_names_the_ledger_dependency"
+        required: true
+      cluster_companion_linked:
+        description: "The cross-link to agent-audit-trail survives edits"
+        test: "tests/publication/test_readme.py::test_cluster_companion_link_survives"
+        required: true
+      scripts_in_the_readme_exist:
+        description: "Every ./script the README runs is present in the repository"
+        test: "tests/publication/test_readme.py::test_for_every_script_the_readme_names_a_file_exists"
+        required: true
+      no_internal_ticket_keys:
+        description: "A public repository says 'tracked separately', never an internal key"
+        test: "tests/publication/test_readme.py::test_no_jira_keys_in_a_public_repo"
+        required: true
+      deviations_are_classified:
+        description: "Every deviation in CONTRIBUTING.md is Decided or Outstanding"
+        test: "tests/publication/test_readme.py::TestContributing"
+        required: true
