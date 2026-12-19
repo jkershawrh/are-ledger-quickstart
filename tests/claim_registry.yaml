@@ -1,0 +1,155 @@
+# Claim provenance registry — every factual number this quickstart publishes
+#
+# Run `make audit-claims`. Every claim needs a `file` (an artifact in this
+# repository) and, when verified, a `verified_date`. A claim that is not
+# verified must say in `notes` why not, and the README must hedge it or leave
+# it out. CI parses this file without PyYAML: keys are lowercase, a claim
+# starts with `  - id:` and its other keys sit at four spaces.
+#
+# Dates are when the value was measured, not when the file was written.
+
+claims:
+  - id: fixture-records-27
+    value: "27 cpex.decision records in one chain; entry_count 27 equals the server's total_count 27 and complete is true"
+    file: fixtures/praxis-evidence.json
+    line: 1
+    source: "Counted from the shipped export's own entry_count, server_total_count and complete fields"
+    source_url: ""
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "A real export from the Praxis HR-copilot demo run, receipted through the CPEX adapter. The offline suite parses it; the verifier recomputes every hash from it."
+  - id: seed-six-decisions
+    value: "Six synthetic entries across three sources, four of them sharing one correlation id; a second run adds nothing because every entry carries an idempotency key"
+    file: seed_demo.py
+    line: 28
+    source: "The ENTRIES table in seed_demo.py and the live run's own summary line"
+    source_url: ""
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "The seed writes content that says it is synthetic. Idempotency is what makes the demo re-runnable, so the second-run check is part of the script, not a hope."
+  - id: investigation-four-entries-two-sources
+    value: "One correlation id covers four entries written by two different producers"
+    file: seed_demo.py
+    line: 26
+    source: "INVESTIGATION is stamped on three agent.decision entries from praxis-gateway and one db.access entry from postgres-audit"
+    source_url: ""
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "This cross-source join is the point of the trace tool, so the sample has to contain one; the sixth entry deliberately carries no correlation id to show the limit."
+  - id: verifier-exit-codes
+    value: "0 means verified, 1 means verification failed, 2 means the bundle is unusable"
+    file: ledger_verify.py
+    line: 142
+    source: "The main() return paths, asserted by the offline suite"
+    source_url: ""
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "A bundle the verifier cannot check returns 2, never 0. Downgrading that is the one change this repository will not accept."
+  - id: verify-in-process-budget
+    value: "Median 0.30 ms to verify the 27-entry bundle in-process; p95 0.38 ms; the asserted budget is 50 ms median and 5 ms per entry"
+    file: tests/benchmarks/test_verify_budget.py
+    line: 50
+    source: "200 in-process calls to verify_bundle() on the shipped fixture, Python 3.9.6, arm64 macOS"
+    source_url: ""
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "The budget is deliberately two orders of magnitude above the measurement: it catches a quadratic rewrite or an accidental network call on a shared CI runner, and is not a latency promise."
+  - id: verify-command-wall-clock
+    value: "About 95 ms for the whole ./ledger_verify.py command on this laptop, of which roughly 0.3 ms is the verification itself"
+    file: fixtures/praxis-evidence.json
+    line: 1
+    source: "15 wall-clock runs of the command against the shipped fixture, Python 3.9.6, arm64 macOS"
+    source_url: ""
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "The rest is interpreter start and JSON parsing. Recorded because it is what a reader actually experiences; the single source of truth for the algorithm's cost is the in-process budget claim above."
+  - id: images-are-multi-arch
+    value: "Both application images are OCI indexes containing linux/amd64 and linux/arm64"
+    file: .env.example
+    line: 2
+    source: "The registry manifests for the two ghcr images at 0.3.1, and docker manifest inspect"
+    source_url: "https://github.com/jkershawrh/are-immutable-ledger/pkgs/container/are-ledger-gateway"
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "Both architectures carry the same tag, so the same compose file runs on Apple silicon and on amd64 without an override."
+  - id: image-download-size
+    value: "About 222 MB of compressed layers for the three amd64 images: ledger 39 MB, gateway 64 MB, postgres 119 MB"
+    file: docker-compose.yml
+    line: 1
+    source: "Layer sizes read from the published OCI manifests (ghcr.io and Docker Hub, amd64)"
+    source_url: ""
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "This is the first-run download, not the unpacked footprint, which is larger. Quoted so a reader can judge a first run on a slow link instead of discovering it."
+  - id: local-run-duration
+    value: "About ten seconds end to end for the local run from a clean slate once the three images are local (measured 7.1 s wall clock); the first run adds the image download"
+    file: demo.sh
+    line: 1
+    source: "One timed ./demo.sh --down then ./demo.sh --local on arm64 macOS, podman 5.8.3 with podman-compose 1.5.0, Python 3.9.6"
+    source_url: ""
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "Quoted as 'about ten seconds', not as a service level: it includes container start and database init on this machine. The README says the first run also pulls images, so nobody plans a five-minute window around a cold cache."
+  - id: gateway-needs-0-3-1
+    value: "Gateways earlier than 0.3.1 omit idempotency_key from /api/entries, so bundles exported through them cannot be verified offline"
+    file: seed_demo.py
+    line: 1
+    source: "The ledger repository's release notes for 0.3.1; seed_demo.py enforces the floor by checking the version before writing"
+    source_url: "https://github.com/jkershawrh/are-immutable-ledger/releases"
+    verified: false
+    verified_date: ""
+    notes: "Not demonstrated here: proving it needs an older gateway running and a bundle exported through it, and this repository only ever starts the pinned one. The floor check in seed_demo.py is the part that is tested; treat the mechanism as upstream's claim."
+  - id: gateway-published-on-loopback-only
+    value: "Only the gateway port is published, and it binds 127.0.0.1:18079 by default"
+    file: docker-compose.yml
+    line: 67
+    source: "The ports mapping and GATEWAY_BIND default; a stage 1 test fails if the loopback binding changes"
+    source_url: ""
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "The gateway is unauthenticated by default on this laptop stack, so loopback is the control that makes that acceptable. Postgres and the ledger publish nothing."
+  - id: consumers-are-stdlib-only
+    value: "The four consumer tools, the seeder and the entire test suite import only the Python standard library"
+    file: tests/test_offline_verify.py
+    line: 1
+    source: "An import-walk test in the suite, plus the same grep in CI"
+    source_url: ""
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "This is the quickstart's core promise: an auditor on an air-gapped host can run the verifier with nothing installed. The test walks every top-level module so a new helper cannot quietly add a dependency."
+  - id: db-role-cannot-update
+    value: "The ledger connects as ledger_app, which holds INSERT and SELECT on are_ledger.ledger_entries and no UPDATE or DELETE grant"
+    file: schema/009_permissions.sql
+    line: 6
+    source: "The role bootstrap applied by initdb; the service verifies the restriction at startup"
+    source_url: ""
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "The outbox and chain-tip tables do grant UPDATE, because those rows are written forward; the append-only promise is about ledger_entries."
+  - id: ci-python-matrix
+    value: "CI runs the offline suite on Python 3.9, 3.12 and 3.13"
+    file: .github/workflows/ci.yml
+    line: 23
+    source: "The offline job's matrix"
+    source_url: ""
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "3.9 is the floor the README claims and gets an older runner image because setup-python has no 3.9 build for the newest Ubuntu. 3.13 is the ceiling in use, so a future-syntax slip fails here rather than in a reader's checkout."
+  - id: edited-bundle-exits-1
+    value: "Editing one content field in a bundle makes verification fail at that chain position with a hash mismatch, exit 1"
+    file: tests/test_offline_verify.py
+    line: 1
+    source: "test_edited_content_fails_at_the_edited_position, plus demo.sh step 6"
+    source_url: ""
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "The hash commits to content, actor, source, correlation and idempotency ids, input hash and signature bytes, so there is no field an editor can change quietly."
+  - id: truncated-bundle-exits-1
+    value: "Deleting the newest entry, where no successor remains to break a link, is caught by the chain tip recorded at export time: exit 1"
+    file: tests/test_offline_verify.py
+    line: 1
+    source: "test_deleting_the_newest_entry_trips_the_recorded_tip, plus demo.sh step 6"
+    source_url: ""
+    verified: true
+    verified_date: "2026-12-16"
+    notes: "This is the one check that a link walk alone cannot do, which is why the exporter records a tip per chain. Windowed exports record the tip within the window; the README says so."

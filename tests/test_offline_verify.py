@@ -9,7 +9,7 @@ Run: python3 -m unittest discover -s tests -v
 
 from __future__ import annotations
 
-import copy
+import ast
 import json
 import os
 import tempfile
@@ -109,6 +109,56 @@ class OfflineVerifyTest(unittest.TestCase):
         finally:
             for path in (good, broken, empty):
                 os.unlink(path)
+
+
+class TestStandardLibraryOnly(unittest.TestCase):
+    """The promise is that an auditor installs nothing. Enforce it, don't assert it.
+
+    An allowlist, not `importlib.util.find_spec`: the point is that a new
+    top-level import is a deliberate act a reviewer sees, and adding `requests`
+    fails here even on a machine where it happens to be installed.
+    """
+
+    STDLIB = {
+        "argparse", "ast", "contextlib", "copy", "datetime", "hashlib", "json",
+        "os", "re", "shutil", "statistics", "subprocess", "sys", "tempfile",
+        "time", "unittest", "urllib",
+    }
+
+    def local_modules(self):
+        names = set()
+        for dirpath, dirnames, filenames in os.walk(ROOT):
+            dirnames[:] = [d for d in dirnames if d not in {".git", "__pycache__", ".venv"}]
+            for name in filenames:
+                if name.endswith(".py"):
+                    names.add(name[:-3])
+        return names
+
+    def test_every_import_is_standard_library_or_local(self):
+        local = self.local_modules()
+        allowed = self.STDLIB | local | {"__future__"}
+        offenders = []
+        for dirpath, dirnames, filenames in os.walk(ROOT):
+            dirnames[:] = [d for d in dirnames if d not in {".git", "__pycache__", ".venv"}]
+            for name in sorted(filenames):
+                if not name.endswith(".py"):
+                    continue
+                path = os.path.join(dirpath, name)
+                with open(path, encoding="utf-8") as fh:
+                    tree = ast.parse(fh.read(), filename=path)
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.Import):
+                        names = [a.name.split(".")[0] for a in node.names]
+                    elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                        names = [node.module.split(".")[0]]
+                    else:
+                        continue
+                    for imported in names:
+                        if imported not in allowed:
+                            offenders.append(f"{os.path.relpath(path, ROOT)}:{node.lineno}: {imported}")
+        self.assertEqual(offenders, [],
+                         "third-party import(s) — this suite must run with nothing installed:\n"
+                         + "\n".join(offenders))
 
 
 if __name__ == "__main__":

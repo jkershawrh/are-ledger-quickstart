@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430"
+     role="img" aria-labelledby="title desc" font-family="Red Hat Text, Helvetica, Arial, sans-serif">
+  <title id="title">are-ledger-quickstart data flow</title>
+  <desc id="desc">Producers write entries to the REST gateway, the gateway appends them to the
+  hash-chained ledger in PostgreSQL, and the four consumer scripts read the ledger: export writes
+  a bundle, and verify, trace and SIEM tail consume it. Verification runs with no network.</desc>
+
+  <rect width="920" height="430" fill="#ffffff"/>
+
+  <!-- producers -->
+  <rect x="20" y="40" width="180" height="150" rx="8" fill="#f5f5f5" stroke="#6a6e73"/>
+  <text x="110" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#151515">Producers</text>
+  <text x="38" y="92" font-size="12" fill="#151515">agent / copilot</text>
+  <text x="38" y="114" font-size="12" fill="#151515">tool gateway</text>
+  <text x="38" y="136" font-size="12" fill="#151515">CI pipeline</text>
+  <text x="38" y="158" font-size="12" fill="#151515">database audit</text>
+  <text x="38" y="180" font-size="11" fill="#6a6e73">write via REST</text>
+
+  <!-- gateway -->
+  <rect x="240" y="70" width="150" height="90" rx="8" fill="#e7f1fa" stroke="#0066cc"/>
+  <text x="315" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#151515">REST gateway</text>
+  <text x="315" y="120" text-anchor="middle" font-size="11" fill="#151515">:18079 on loopback</text>
+  <text x="315" y="140" text-anchor="middle" font-size="11" fill="#6a6e73">from are-immutable-ledger</text>
+
+  <!-- ledger -->
+  <rect x="430" y="40" width="190" height="150" rx="8" fill="#fdf7e7" stroke="#c58c00"/>
+  <text x="525" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#151515">Ledger</text>
+  <text x="525" y="86" text-anchor="middle" font-size="11" fill="#151515">append-only, hash-chained</text>
+  <text x="525" y="106" text-anchor="middle" font-size="11" fill="#151515">one chain per entry_type</text>
+  <text x="525" y="126" text-anchor="middle" font-size="11" fill="#151515">entry hash over every field</text>
+  <text x="525" y="150" text-anchor="middle" font-size="11" fill="#6a6e73">PostgreSQL 16</text>
+  <text x="525" y="170" text-anchor="middle" font-size="11" fill="#6a6e73">role cannot UPDATE or DELETE</text>
+
+  <!-- tools -->
+  <rect x="670" y="40" width="230" height="150" rx="8" fill="#f5f5f5" stroke="#6a6e73"/>
+  <text x="785" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#151515">Four consumer tools</text>
+  <text x="688" y="90" font-size="12" fill="#151515">ledger_export.py</text>
+  <text x="688" y="112" font-size="12" fill="#151515">ledger_verify.py</text>
+  <text x="688" y="134" font-size="12" fill="#151515">ledger_trace.py</text>
+  <text x="688" y="156" font-size="12" fill="#151515">ledger_siem_tail.py</text>
+  <text x="688" y="178" font-size="11" fill="#6a6e73">standard library only</text>
+
+  <!-- arrows -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+            orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#151515"/>
+    </marker>
+  </defs>
+  <line x1="200" y1="115" x2="236" y2="115" stroke="#151515" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="390" y1="115" x2="426" y2="115" stroke="#151515" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="620" y1="115" x2="666" y2="115" stroke="#151515" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="402" y="106" font-size="10" fill="#6a6e73">append</text>
+  <text x="632" y="106" font-size="10" fill="#6a6e73">/api/entries</text>
+
+  <!-- export / verify lane -->
+  <rect x="670" y="240" width="230" height="70" rx="8" fill="#e7f1fa" stroke="#0066cc"/>
+  <text x="785" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#151515">evidence.json</text>
+  <text x="785" y="286" text-anchor="middle" font-size="11" fill="#151515">entries + chain tips + filters</text>
+  <text x="785" y="302" text-anchor="middle" font-size="11" fill="#6a6e73">one portable file</text>
+  <line x1="785" y1="190" x2="785" y2="236" stroke="#151515" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="670" y="340" width="230" height="70" rx="8" fill="#f3faf3" stroke="#3e8635"/>
+  <text x="785" y="366" text-anchor="middle" font-size="12" font-weight="700" fill="#151515">Offline verifier</text>
+  <text x="785" y="386" text-anchor="middle" font-size="11" fill="#151515">hash, links, sequence, tip</text>
+  <text x="785" y="402" text-anchor="middle" font-size="11" fill="#3e8635">no network, no database</text>
+  <line x1="785" y1="310" x2="785" y2="336" stroke="#151515" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- trust boundary -->
+  <rect x="660" y="225" width="250" height="195" rx="10" fill="none" stroke="#3e8635"
+        stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="905" y="240" text-anchor="end" font-size="10" fill="#3e8635">air gap</text>
+
+  <text x="20" y="240" font-size="11" fill="#6a6e73">The ledger and the gateway
+  are published images</text>
+  <text x="20" y="256" font-size="11" fill="#6a6e73">built from the separate
+  are-immutable-ledger repository.</text>
+  <text x="20" y="272" font-size="11" fill="#6a6e73">This repository is the read side:</text>
+  <text x="20" y="288" font-size="11" fill="#6a6e73">the four tools, the schema,</text>
+  <text x="20" y="304" font-size="11" fill="#6a6e73">and a real exported fixture.</text>
+
+  <text x="20" y="400" font-size="11" fill="#6a6e73">Same ledger and same four tools on
+  OpenShift:</text>
+  <text x="20" y="416" font-size="11" fill="#0066cc">rh-ai-quickstart/agent-audit-trail</text>
+</svg>
