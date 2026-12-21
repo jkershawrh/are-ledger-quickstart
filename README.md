@@ -1,6 +1,7 @@
 [![CI](https://github.com/jkershawrh/are-ledger-quickstart/actions/workflows/ci.yml/badge.svg)](https://github.com/jkershawrh/are-ledger-quickstart/actions/workflows/ci.yml)
 
 # Prove what your agents did
+> ✅ Published on [docs.redhat.com/learn/ai-quickstarts](https://www.docs.redhat.com/learn/ai-quickstarts) — part of the **Red Hat AI Quickstart** catalog. Source: `rhpds/showroom` via `ai-quickstart-pub`.
 
 Write agent decisions to a tamper-evident ledger, export them as evidence, and verify that evidence offline.
 
